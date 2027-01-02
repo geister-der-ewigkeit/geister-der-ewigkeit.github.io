@@ -1,0 +1,1810 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!-- Nur das eigene Skript und Bilder, keine API, kein Key -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gMV6qn+GoazQtTTGloPQ6crG2HJ5srlT/yYjAeA5tIk='; style-src 'sha256-/uAs4Tj+Jx3yFnsz+P2xMkXtO6dBq9fHufyzn62VWyU='; img-src 'self' https://render.guildwars2.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Guides · Geister der Ewigkeit [SOUL] · Gildenseite</title>
+<!-- Was Discord und WhatsApp zeigen, wenn jemand den Link teilt -->
+<meta property="og:title" content="Guides aus der Gilde">
+<meta property="og:description" content="Anleitungen, Videos und Links aus unserem Discord, auf Deutsch und Englisch.">
+<meta property="og:url" content="https://geister-der-ewigkeit.github.io/guides.html">
+<meta property="og:image" content="https://geister-der-ewigkeit.github.io/bilder/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Geister der Ewigkeit [SOUL]">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://render.guildwars2.com/file/1932B731E2F70F2F1E3D453A4B7C26B24CF647C0/603246.png">
+<style>
+/* Gemeinsam für alle Seiten. Farben aus dem Ladebildschirm der Isle of Reflection */
+:root {
+  color-scheme: dark;
+  --nacht: #15133b; --tief: #0e0c2b; --mulde: #1d1a4a; --karte: #252259; --heller: #322e73;
+  --linie: #3d3981; --rand: #6a66ad;
+  --text: #f6f4ff; --text2: #dcd9f5; --leise: #b6b2dd; --still: #a19dce;
+  --gold: #ffd479; --gruen: #6fe8ae; --rot: #ff9189; --kristall: #a8b3ff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* Der Balken bleibt immer stehen, sonst rückt auf kurzen Seiten alles nach rechts */
+html { overflow-y: scroll; scrollbar-color: var(--rand) var(--nacht); }
+body { position: relative; background: var(--nacht); color: var(--text);
+  font: 15px/1.4 system-ui, "Segoe UI", Inter, sans-serif; }
+button, input { font-family: inherit; accent-color: var(--gold); }
+main { position: relative; max-width: 1240px; margin: 0 auto; padding: 24px 20px 40px; }
+html[lang=de] [data-l=en], html[lang=en] [data-l=de] { display: none; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Die Gildenhalle im Hintergrund, mit Glühwürmchen */
+.kulisse { position: absolute; inset: 0 0 auto; height: 430px; overflow: hidden; isolation: isolate; }
+.kulisse img { position: absolute; top: -26px; left: max(320px, 50% - 284px); width: 1050px; height: auto;
+  mask: linear-gradient(to right, transparent, #000 24%, #000 72%, transparent),
+    linear-gradient(#000 var(--klar, 54%), transparent var(--weg, 86%));
+  mask-composite: intersect; }
+.kulisse::before, .kulisse::after { content: ""; position: absolute; z-index: 1; top: 250px; left: 50%; width: 5px;
+  height: 5px; border-radius: 50%; color: #ffe9a0; opacity: .25;
+  box-shadow: 60px -40px 3px, 150px 60px 4px, 420px -30px 3px, -90px 20px 3px, 300px 70px 3px; }
+.kulisse::after { top: 190px; left: calc(50% + 40px);
+  box-shadow: -60px 90px 4px, 210px 30px 3px, 340px 110px 3px, 500px 40px 4px, 120px -30px 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .kulisse::before { animation: schweben 7s ease-in-out infinite alternate; }
+  .kulisse::after { animation: schweben 9s -4s ease-in-out infinite alternate; }
+  /* Die Seiten gehen weich ineinander über, der Kopf bleibt dabei stehen */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+}
+@keyframes schweben {
+  from { opacity: .1; }
+  50% { opacity: .9; }
+  to { opacity: .25; transform: translate(18px, -26px); }
+}
+
+/* Logo, Reiter und Sprache */
+.kopfzeile { display: flex; align-items: center; height: 52px; margin-bottom: 50px; }
+.gilde { flex: none; margin-right: 44px; }
+.gilde img { display: block; width: auto; height: 52px; }
+.reiter { display: flex; gap: 26px; min-width: 0; }
+.reiter a { flex: none; color: var(--text2); font-weight: 600; padding: 6px 0; border-bottom: 2px solid transparent;
+  text-decoration: none; text-shadow: 0 1px 8px var(--nacht); }
+.reiter a:last-child { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reiter a:hover, .reiter a.an { color: var(--text); text-decoration: none; }
+.reiter a.an { border-color: var(--gold); }
+.sprache { display: flex; flex: none; margin-left: auto; background: var(--karte); border-radius: 99px; padding: 3px; }
+.sprache button { background: none; border: 0; color: var(--leise); font: 600 12.5px "Segoe UI", system-ui, sans-serif;
+  width: 38px; padding: 5px 0; border-radius: 99px; cursor: pointer; }
+.sprache button.an { background: var(--heller); color: var(--text); }
+
+/* Titel und Events */
+.titel { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px 40px;
+  margin-bottom: 30px; }
+h1 { font-size: 38px; font-weight: 700; line-height: 1.15; letter-spacing: -0.5px;
+  text-shadow: 0 2px 18px var(--nacht); }
+.stand { color: var(--text2); margin-top: 8px; text-shadow: 0 1px 8px var(--nacht); }
+.stand b { color: var(--text); font-weight: 650; }
+#events { max-width: 520px; max-height: 40vh; overflow: auto; padding: 11px 18px 12px;
+  background: rgba(24, 21, 66, .78); border-radius: 16px; }
+#events h2 { margin: 0; color: var(--gold); font-size: 13px; font-weight: 600; }
+#events p { font-size: 14px; margin-top: 2px; overflow-wrap: anywhere; }
+@media (min-width: 761px) {  /* sonst springt es, wenn die Events kommen */
+  .titel { min-height: 108px; margin-bottom: 26px; }
+}
+
+/* Key-Feld und Meldung */
+.key { background: var(--karte); border-radius: 16px; padding: 20px 24px; margin-bottom: 20px; }
+.key summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 650; list-style: none; }
+.key summary::-webkit-details-marker { display: none; }
+.key svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.key:not([open]) { position: absolute; top: 33px; right: 114px; margin: 0; padding: 0;
+  border-radius: 99px; }
+.key:not([open]) summary { height: 34px; padding: 0 14px; color: var(--leise); font-size: 12.5px; font-weight: 600; }
+.key:not([open]) summary:hover { color: var(--text); }
+@media (max-width: 960px) {  /* die Reiter rutschen unter das Logo */
+  main { padding-top: 14px; }
+  .kopfzeile { flex-wrap: wrap; height: auto; row-gap: 6px; margin-bottom: 24px; }
+  .reiter { order: 1; flex-basis: 100%; }
+  .key:not([open]) { top: 23px; }
+}
+@media (max-width: 760px) {
+  .kulisse { --klar: 36%; --weg: 74%; height: 190px; }
+  .kulisse img { top: -22px; left: calc(100% - 248px); width: 560px; }
+  .kulisse::before, .kulisse::after { top: 105px; left: calc(100% - 130px); }
+}
+@media (max-width: 600px) {  /* vom Key-Knopf bleibt nur das Symbol, von der Sprache nur die andere */
+  .sprache .an { display: none; }
+  .gilde { margin: 0; }
+  .gilde img { height: min(46px, 11vw); }
+  h1 { font-size: 30px; }
+  .stand { margin-top: 4px; }
+  .titel { gap: 14px; margin-bottom: 20px; }
+  #events { width: 100%; padding: 10px 14px 11px; }
+  .key:not([open]) { top: calc(min(46px, 11vw) / 2 - 3px); right: 76px; }  /* neben der Mitte des Logos */
+  .key:not([open]) summary { padding: 0 9px; }
+  .key:not([open]) summary span { position: absolute; opacity: 0; pointer-events: none; }
+}
+.zeile { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.zeile input { flex: 1 1 380px; background: var(--tief); border: 1px solid var(--linie); border-radius: 8px;
+  color: var(--text); padding: 9px 11px; font: 14px ui-monospace, Consolas, monospace; }
+@media (pointer: coarse) { .zeile input { font-size: 16px; } }  /* sonst zoomt das iPhone hinein */
+.zeile button { background: var(--gold); color: var(--nacht); border: 0; border-radius: 8px; padding: 9px 18px;
+  font-weight: 700; cursor: pointer; }
+.zeile button:disabled { opacity: .6; cursor: wait; }
+.merken { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-weight: 400; color: var(--leise); }
+.klein { color: var(--still); font-size: 13px; margin-top: 8px; }
+.klein a { color: var(--kristall); text-decoration: underline; }
+.meldung { margin-bottom: 16px; font-weight: 650; }
+.meldung.gut { color: var(--gruen); }
+.meldung.warn { color: var(--gold); font-size: 14px; font-weight: 400; }
+.meldung.fehler { color: var(--rot); }
+.meldung:empty { display: none; }
+.meldung small { display: block; margin-top: 2px; color: var(--still); font-size: 13px; font-weight: 400; }
+
+.recht { margin-top: 48px; color: var(--still); font-size: 12px; }
+
+/* Übersicht und Guide wechseln sich ab, je nachdem, was hinter dem # in der Adresse steht */
+article, #zurueck { display: none; }
+article:target { display: block; scroll-margin-top: 200px; }
+main:has(article:target) #zurueck { display: block; }
+main:has(article:target) #uebersicht, body:has(article:target) .kulisse { display: none; }
+
+/* Übersicht */
+#uebersicht { padding-top: 20px; }
+#suche { display: block; width: 100%; max-width: 590px; height: 52px; padding: 0 20px;
+  background: var(--karte); border: 2px solid transparent; border-radius: 16px; color: var(--text); font-size: 17px; }
+#suche::placeholder { color: var(--still); opacity: 1; }
+#suche:focus { outline: none; border-color: var(--gold); }
+.thema { margin-top: 44px; }
+#suche + .thema { margin-top: 44px; }
+.thema:not(:has(li:not([hidden]))) { display: none; }  /* nichts gefunden */
+.thema h2 { margin-bottom: 14px; font-size: 20px; font-weight: 700; }
+.thema ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px;
+  list-style: none; }
+.thema .guides { grid-template-columns: repeat(auto-fill, minmax(min(46%, 260px), 1fr)); }
+.thema a, .video { display: block; height: 100%; overflow: hidden; background: var(--karte); border-radius: 16px; }
+.thema a:hover, .video:hover { background: var(--heller); text-decoration: none; }
+.thema img, .video img { display: block; width: 100%; height: auto; }
+.text { display: block; padding: 13px 16px 15px; }
+.text b, .text small { display: block; }
+.text b { font-size: 16px; font-weight: 650; }
+.text small { margin-top: 2px; color: var(--leise); font-size: 13.5px; }
+.text .von { margin-top: 8px; color: var(--still); }
+.thema .links { gap: 14px 20px; }
+.links a { display: flex; align-items: center; }
+.links img { flex: none; align-self: stretch; width: 104px; height: auto; min-height: 78px; object-fit: cover; }
+.links .text { padding: 8px 16px; }
+.links .von { margin-top: 2px; }
+.film { position: relative; display: block; }
+.film::before, .film::after { content: ""; position: absolute; inset: 0; margin: auto; }
+.film::before { width: 62px; height: 62px; background: rgba(14, 12, 43, .8); border-radius: 50%; }
+.film::after { left: 5px; width: 19px; height: 24px; background: var(--text); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.dauer { position: absolute; right: 10px; bottom: 10px; padding: 2px 8px; background: rgba(14, 12, 43, .85);
+  border-radius: 6px; font-size: 13px; font-weight: 600; }
+
+/* Titelbild eines Guides */
+#zurueck { position: absolute; z-index: 1; margin: 16px; padding: 7px 15px; background: rgba(14, 12, 43, .75);
+  border-radius: 99px; font-size: 14px; font-weight: 600; }
+#zurueck:hover { background: var(--tief); text-decoration: none; }
+.bild { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 370px;
+  padding-top: 80px; overflow: hidden; border-radius: 20px 20px 0 0; }
+.bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bild::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, var(--nacht) 4%, rgba(21, 19, 59, .78) 26%, transparent 80%); }
+.bild h1, .bild p { position: relative; z-index: 1; }
+.bild .sticker { inset: 14px 18px auto auto; z-index: 1; width: 100px; height: auto; transform: rotate(7deg);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .5)); }
+.bild h1 { font-size: clamp(27px, 4vw, 42px); line-height: 1.15; text-shadow: 0 2px 14px rgba(0, 0, 0, .7); }
+.bild p { margin-top: 6px; color: var(--text2); }
+
+/* Inhalt eines Guides */
+.einleitung { max-width: 800px; margin-top: 18px; color: var(--text2); font-size: 18px; line-height: 1.5; }
+article h2 { margin: 40px 0 14px; font-size: 21px; font-weight: 700; }
+article h2 small { color: var(--leise); font-size: 16px; font-weight: 400; }
+.absatz { max-width: 800px; margin-bottom: 16px; color: var(--text2); font-size: 16px; }
+.absatz img { width: 26px; height: 26px; vertical-align: -7px; }
+.gruss { margin-top: 30px; font-size: 18px; font-weight: 600; }
+.gruss + .karte { margin-top: 16px; }
+.gross, .karte .gross { font-size: 25px; font-weight: 700; }
+.gross small { display: block; margin-top: 4px; font-size: 18px; font-weight: 600; }
+:is(.gross, .kette) i { color: var(--gold); font-style: normal; font-weight: 700; }
+.karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ab, 440px)), 1fr)); gap: 16px;
+  margin-top: 24px; list-style: none; }
+.karten.drei { --ab: 330px; }
+.karten.vier { --ab: 260px; }
+:is(h2, .absatz) + .karten { margin-top: 0; }
+.karten + .karten { margin-top: 16px; }
+.karten ~ .einleitung { margin-top: 34px; }
+.karte { display: flex; flex-direction: column; gap: 9px; padding: 20px 22px 22px; overflow: hidden;
+  background: var(--karte); border-radius: 16px; color: var(--text2); }
+.karte h2 { margin: 0; color: var(--text); font-size: 20px; }
+.karte h3 { color: var(--text); font-size: 17px; font-weight: 650; }
+.karte b { color: var(--text); font-weight: 650; }
+.karte small { color: var(--leise); font-size: 13.5px; }
+.regel { margin-top: 3px; padding: 11px 14px; background: var(--tief); border-radius: 10px; }
+.regel b { color: var(--gold); }
+.stapel { display: grid; gap: 16px; }
+.liste { display: grid; gap: 7px; list-style: none; }
+.liste li { position: relative; padding-left: 20px; }
+.liste li::before { content: "•"; position: absolute; left: 3px; color: var(--still); }
+:is(.karte p, .karte small, .einleitung, .mehr) a { text-decoration: underline var(--rand); text-underline-offset: 3px; }
+:is(.karte p, .karte small, .einleitung, .mehr) a:hover { text-decoration-color: currentColor; }
+.ziel { position: relative; }  /* die ganze Karte führt dorthin, wohin ihr Titel zeigt */
+.ziel:hover { background: var(--heller); }
+.ziel h3 a:hover { text-decoration: none; }
+.ziel h3 a::before { content: ""; position: absolute; inset: 0; }
+.ziel h3 a::after { content: "\a0↗"; color: var(--still); font-weight: 400; }
+.ziel p a, .ziel small a { position: relative; }
+.mitbild { gap: 0; padding: 0; }
+.mitbild > img { display: block; width: 100%; height: auto; }
+.mitbild > div:last-child { display: flex; flex-direction: column; gap: 7px; padding: 16px 20px 20px; }
+.breit { flex-direction: row; margin-top: 24px; }
+.breit > :first-child { flex: none; width: 42%; object-fit: cover; }
+.breit > div:last-child { flex: 1; justify-content: center; gap: 12px; padding: 24px 30px; }
+.kopf { display: flex; align-items: center; gap: 14px; }
+.karte.kopf { flex-direction: row; gap: 16px; }
+.kopf > img { flex: none; width: 48px; height: 48px; border-radius: 8px; }
+.karte.kopf > img { width: 60px; height: 60px; }
+.folge { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+:is(.folge, .tausch) > li + li { position: relative; overflow: visible; }
+:is(.folge, .tausch) > li + li::before { content: "→"; position: absolute; z-index: 1; left: -23px; top: 50%; width: 30px; margin-top: -15px;
+  background: var(--gold); border-radius: 50%; color: var(--nacht); font-weight: 700; line-height: 30px; text-align: center; }
+.vorsicht h3 { color: var(--gold); }
+.mehr { max-width: 800px; margin-top: 28px; color: var(--still); font-size: 14px; }
+.mehr a { color: var(--kristall); }
+.code { align-self: flex-start; padding: 8px 14px; background: var(--tief); border: 0; border-radius: 8px; color: var(--text);
+  font-size: 15px; font-weight: 600; cursor: pointer; }
+.code:hover { background: var(--heller); }
+
+/* Karte */
+.gespraech { display: grid; gap: 8px; align-content: center; margin-bottom: 8px; list-style: none; }
+.gespraech li { justify-self: start; padding: 10px 16px; background: var(--karte); border-radius: 18px 18px 18px 4px; font-size: 16px; }
+.gespraech li:nth-child(even) { justify-self: end; background: var(--heller); border-radius: 18px 18px 4px; }
+.antwort { align-self: center; color: var(--text2); font-size: 18px; }
+.ausschnitt { position: relative; }
+.ausschnitt img { display: block; width: 100%; height: auto; }
+.ausschnitt svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.breit .ausschnitt { aspect-ratio: 3 / 2; }
+.breit .ausschnitt img { position: absolute; height: 100%; object-fit: cover; }
+.stern { fill: #fffbe0; filter: drop-shadow(0 0 12px var(--text)); }
+.ping { fill: #f04438; }
+.welle { fill: none; stroke: #f04438; stroke-width: 7; transform-box: fill-box; transform-origin: center; }
+.strich { fill: none; stroke: var(--text); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1;
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, .8)); }
+.tasten { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text); font-weight: 600; }
+p:not(.tasten) > kbd { padding: 1px 8px; }
+kbd { padding: 4px 11px; background: var(--heller); border-radius: 7px; box-shadow: 0 2px var(--tief); color: var(--text); font: inherit; }
+.maus { width: 21px; height: 30px; fill: none; stroke: var(--leise); stroke-width: 2; }
+.maus .taste { fill: var(--gold); stroke: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .welle { animation: welle 1.6s ease-out infinite; }
+  .strich { animation: zeichnen 4s ease-in-out infinite; }
+  .thema img, .video img { transition: transform .4s; }
+  .thema a:hover img, .video:hover img { transform: scale(1.04); }
+}
+@keyframes welle { from { transform: scale(.4); } to { transform: scale(1.5); opacity: 0; } }
+@keyframes zeichnen { from { stroke-dashoffset: 1; } 45%, 85% { stroke-dashoffset: 0; opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 0; } }
+
+/* Nützliche Webseiten */
+.adresse { position: relative; margin: -20px -22px 9px; padding: 9px 22px 9px 74px; background: var(--mulde); color: var(--leise);
+  font-size: 13px; }
+.adresse::before { content: ""; position: absolute; left: 22px; top: 50%; width: 9px; height: 9px; margin-top: -4px;
+  background: var(--rand); border-radius: 50%; box-shadow: 15px 0 var(--rand), 30px 0 var(--rand); }
+
+/* Quickness und Alacrity */
+.szene { width: 100%; max-width: 270px; fill: none; stroke: var(--rand); stroke-width: 2; }
+.szene path { stroke-width: 12; stroke-linecap: round; }
+.szene .an { stroke: var(--gold); }
+.neben { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 18px 30px;
+  align-items: center; margin-top: 16px; }
+.neben > div { display: grid; gap: 9px; }
+.trupp { display: grid; gap: 10px; list-style: none; }
+.trupp li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; background: var(--tief);
+  border-radius: 12px; }
+.trupp img { width: min(10vw, 40px); aspect-ratio: 1; }
+.trupp small { margin-left: 10px; }
+.karte .falsch { color: var(--rot); }
+.karte .richtig { color: var(--gruen); }
+
+/* Kombos */
+.feld { position: relative; aspect-ratio: 16 / 10; background: var(--tief); }
+.feld img, .feld svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.feld svg { fill: none; stroke: var(--text); stroke-width: 3.5;
+  stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px #000); }
+.effekt { display: flex; align-items: center; gap: 10px; }
+.effekt img { flex: none; width: 32px; height: 32px; }
+.formel > li:nth-child(2)::before { content: "+"; }
+.formel > li:nth-child(3)::before { content: "="; }
+.folge.formel > li { align-items: stretch; }
+.formel .feld { min-height: 104px; aspect-ratio: 2.2; border-radius: 16px 16px 0 0; }
+.feld .aura { width: 64px; height: 64px; margin: auto; }
+.kombi { display: grid; grid-template-columns: minmax(60px, 92px) 1fr; gap: 16px; align-items: center; padding: 14px 18px 14px 14px; }
+.kombi > img { width: 100%; height: auto; }
+.kombi > div { display: grid; gap: 7px; }
+.kombi .effekt span { line-height: 1.25; }
+.kombi small { display: block; }
+
+/* WvW */
+.mitbild > div.nebel { position: relative; flex: 1 0 auto; aspect-ratio: 1200 / 836; padding: 0; container-type: inline-size; }
+.nebel img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.nebel p { position: absolute; transform: translate(-50%, -50%); padding: 3px 11px; background: rgba(14, 12, 43, .85);
+  border-radius: 99px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.rot { left: 53%; top: 42%; color: #ff9d94; }
+/* mittig unter ihrer Karte, solange der Rand sie nicht abschneidet */
+.nebel .gruen { left: 15.5%; top: 83%; color: #7bd88f; transform: translate(max(-50%, 6px - 15.5cqi), -50%); }
+.nebel .blau { left: 84.5%; top: 74%; color: var(--kristall); transform: translate(min(-50%, 15.5cqi - 6px - 100%), -50%); }
+.mitte { left: 50%; top: 95%; }
+
+/* Ringe und Magisches Gespür */
+.folge > li { align-items: center; text-align: center; }
+.folge > li > img { width: 60px; height: 60px; border-radius: 10px; }
+.plaetze { display: flex; gap: 6px; }
+.plaetze i { width: 26px; height: 26px; background: var(--rand); padding: 3px;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.plaetze i::before { content: ""; display: block; height: 20px; background: var(--tief); clip-path: inherit; }
+.plaetze .neu { background: var(--gold); }
+.zutaten { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; list-style: none; }
+.zutaten li { padding: 14px 8px 12px; background: var(--tief); border-radius: 12px; text-align: center; font-size: 13.5px; }
+.zutaten img { display: block; width: 48px; height: 48px; margin: 0 auto 8px; border-radius: 8px; }
+.zutaten .winzig { width: 32px; height: 32px; margin: 8px auto 16px; }
+.vierer { grid-template-columns: repeat(4, 1fr); }
+.tausch { gap: 16px; }
+.kette { display: flex; align-items: center; gap: 6px; }
+.kette img { width: min(10vw, 44px); aspect-ratio: 1; border-radius: 8px; }
+.procon { grid-template: "pro con" "seite con" 1fr / 1fr 1fr; margin-top: 40px; }
+.procon > :nth-child(1) { grid-area: pro; }
+.procon > :nth-child(2) { grid-area: con; }
+.procon > :nth-child(3) { grid-area: seite; }
+.procon .liste { gap: 13px; }
+.procon .video { height: auto; align-self: start; }
+.pro li::before { content: "+"; left: 0; color: var(--gruen); font-weight: 700; }
+.con li::before { content: "–"; left: 0; color: var(--rot); font-weight: 700; }
+
+@media (max-width: 760px) {
+  .folge { grid-auto-flow: row; }
+  .folge > li + li::before { left: 50%; top: -23px; margin: 0 0 0 -15px; transform: rotate(90deg); }
+  .formel > li + li::before { transform: none; }
+  .vierer { grid-template-columns: 1fr 1fr; }
+  .breit { flex-direction: column; }
+  .breit > :first-child { width: 100%; }
+  .breit > div:last-child { padding: 18px 18px 20px; }
+  .procon { grid-template: "pro" "con" "seite" / 100%; }
+}
+@media (max-width: 600px) {
+  #uebersicht { padding-top: 0; }
+  #suche + .thema { margin-top: 20px; }
+  .thema ul { gap: 14px; }
+  .guides .text { padding: 11px 12px 13px; }
+  .guides b { font-size: 15px; }
+  .guides small:not(.von) { display: none; }
+  #zurueck { margin: 12px; }
+  .bild { min-height: 270px; padding-top: 70px; }
+  .bild .sticker { inset: 8px 10px auto auto; width: 68px; }
+  .einleitung { font-size: 17px; }
+  .karte:not(.mitbild, .kombi) { padding: 18px 18px 20px; }
+  .adresse { margin: -18px -18px 9px; }
+  .schmal .mitbild { flex-direction: row; }
+  .schmal .mitbild > :first-child { flex: none; width: 30vw; max-width: 118px; aspect-ratio: auto; object-fit: cover; }
+  .schmal .vorn { object-position: left; }
+  .schmal .mitbild > div:last-child { flex: 1; min-width: 0; padding: 13px 15px 15px; }
+  .formel .feld { border-radius: 16px 0 0 16px; }
+  .folge.formel > li { text-align: left; }
+  .formel .mitbild > div:last-child { justify-content: center; }
+  .trupp small { margin-left: 2px; }
+  .nebel p { padding: 2px 8px; font-size: 12px; }
+}
+@media (max-width: 350px) {
+  main { hyphens: auto; overflow-wrap: anywhere; }
+}
+</style>
+</head>
+<body>
+<div class="kulisse"><img src="bilder/halle.webp" width="1900" height="931" alt="" loading="lazy"></div>
+<main>
+  <div class="kopfzeile">
+    <a href="https://geister-der-ewigkeit.github.io/" class="gilde"><img src="bilder/logo.webp" width="819" height="156" alt="Geister der Ewigkeit [SOUL]"></a>
+    <nav class="reiter" aria-label="Seiten / Pages">
+      <a href="https://geister-der-ewigkeit.github.io/">
+        <span data-l="de">Gildenhalle</span><span data-l="en">Guild hall</span></a>
+      <a href="https://geister-der-ewigkeit.github.io/guides.html" class="an" aria-current="page">Guides</a>
+      <a href="https://geister-der-ewigkeit.github.io/nice-to-know/">Nice to know</a>
+    </nav>
+    <div class="sprache" role="group" aria-label="Sprache / Language">
+      <button data-spr="de" lang="de" title="Deutsch" aria-label="Deutsch">DE</button>
+      <button data-spr="en" lang="en" title="English" aria-label="English">EN</button>
+    </div>
+  </div>
+
+  <section id="uebersicht" aria-label="Guides">
+    <input id="suche" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <section class="thema">
+      <ul class="guides">
+        <li data-namen="Spielzeukalypse Schneeballkrawall"><a href="#wintertag">
+          <img src="bilder/wintertag_klein.webp" width="480" height="300" alt="" loading="lazy">
+          <span class="text">
+            <b><span data-l="de">Der Wintertag</span><span data-l="en">Wintersday</span></b>
+            <small><span data-l="de">Der komplette Event-Guide</span><span data-l="en">The complete event guide</span></small>
+            <small class="von"><span data-l="de">von</span><span data-l="en">by</span> Taharo</small></span></a></li>
+        <li><a href="#kombos">
+          <img src="bilder/kombos_klein.webp" width="480" height="300" alt="" loading="lazy">
+          <span class="text">
+            <b><span data-l="de">Waffen-Kombos</span><span data-l="en">Weapon combos</span></b>
+            <small><span data-l="de">Kombofelder &amp; Kombi-Finisher</span><span data-l="en">Combo fields &amp; combo finishers</span></small>
+            <small class="von"><span data-l="de">von</span><span data-l="en">by</span> Taharo</small></span></a></li>
+        <li><a href="#karte">
+          <img src="bilder/karte_klein.webp" width="480" height="300" alt="" loading="lazy">
+          <span class="text">
+            <b><span data-l="de">Karten-Kommunikation!</span><span data-l="en">Map communication!</span></b>
+            <small><span data-l="de">Markieren, pingen, zeichnen</span><span data-l="en">Marking, pinging, drawing</span></small>
+            <small class="von"><span data-l="de">von</span><span data-l="en">by</span> Taharo</small></span></a></li>
+        <li><a href="#wvw">
+          <img src="bilder/wvw_klein.webp" width="480" height="300" alt="" loading="lazy">
+          <span class="text">
+            <b><span data-l="de">Welt gegen Welt!</span><span data-l="en">World vs. World!</span></b>
+            <small><span data-l="de">„Aber wie fang ich denn an?“</span><span data-l="en">“But how do I get started?”</span></small>
+            <small class="von"><span data-l="de">von</span><span data-l="en">by</span> Taharo</small></span></a></li>
+        <li data-namen="Tatendrang"><a href="#segen">
+          <img src="bilder/segen_klein.webp" width="480" height="300" alt="" loading="lazy">
+          <span class="text">
+            <b><span data-l="de">Quickness &amp; Alacrity in Squads</span><span data-l="en">Quickness &amp; Alacrity in squads</span></b>
+            <small><span data-l="de">Warum beide in die Subgruppe müssen</span><span data-l="en">Why your subgroup needs both</span></small>
+            <small class="von"><span data-l="de">von</span><span data-l="en">by</span> Moschi</small></span></a></li>
+        <li><a href="#ringe">
+          <img src="bilder/ringe_klein.webp" width="480" height="300" alt="" loading="lazy">
+          <span class="text">
+            <b><span data-l="de">Ringe einstimmen und infundieren</span><span data-l="en">Attuning and infusing rings</span></b>
+            <small><span data-l="de">Mehr Plätze für Qual-Infusionen</span><span data-l="en">More slots for agony infusions</span></small>
+            <small class="von"><span data-l="de">Tipp von</span><span data-l="en">Shared by</span> Firen</small></span></a></li>
+        <li data-namen="Magisches Gespür"><a href="#glueck">
+          <img src="bilder/glueck_klein.webp" width="480" height="300" alt="" loading="lazy">
+          <span class="text">
+            <b><span data-l="de">LUCK / Magic Find Maxxing!</span><span data-l="en">LUCK / Magic Find maxxing!</span></b>
+            <small><span data-l="de">Magic Find sehr effizient auf 300&nbsp;%</span><span data-l="en">Magic Find to 300% very efficiently</span></small>
+            <small class="von"><span data-l="de">von</span><span data-l="en">by</span> Kera</small></span></a></li>
+        <li><a href="#webseiten">
+          <img src="bilder/webseiten_klein.webp" width="480" height="300" alt="" loading="lazy">
+          <span class="text">
+            <b><span data-l="de">Die wichtigsten Webseiten</span><span data-l="en">The most important websites</span></b>
+            <small><span data-l="de">Guides und Hilfestellungen</span><span data-l="en">Guides and help</span></small>
+            <small class="von"><span data-l="de">von</span><span data-l="en">by</span> Taharo</small></span></a></li>
+      </ul>
+    </section>
+    <section class="thema">
+      <h2>Videos</h2>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=ZOfcbKBLY1g" target="_blank" rel="noopener">
+          <span class="film"><img src="bilder/video_karma.webp" width="640" height="360" alt="" loading="lazy">
+            <span class="dauer">18:32</span></span>
+          <span class="text">
+            <b><span data-l="de">Nutzloses Karma in glorreiches GOLD</span><span data-l="en">Useless karma into glorious GOLD</span></b>
+            <small>flaschorLP, 2021<span data-l="en">, in German</span></small>
+            <small class="von"><span data-l="de">„Interessanter Geld-Guide“, Tipp von</span><span data-l="en">“Interesting money
+              guide”, shared by</span> Greythief</small></span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=Ryn-KdmTR_Y" target="_blank" rel="noopener">
+          <span class="film"><img src="bilder/video_strikes.webp" width="640" height="360" alt="" loading="lazy">
+            <span class="dauer">9:03</span></span>
+          <span class="text">
+            <b><span data-l="de">Strikes der Eisbrut-Saga (heute Raids)</span><span data-l="en">Icebrood Saga strikes (now raids)</span></b>
+            <small>MuklukYoutube, 2021<span data-l="de">, englisch</span></small>
+            <small class="von"><span data-l="de">Tipp von</span><span data-l="en">Shared by</span> Moschi</small></span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=nBTyGSZdaLM" target="_blank" rel="noopener">
+          <span class="film"><img src="bilder/video_glueck.webp" width="640" height="360" alt="" loading="lazy">
+            <span class="dauer">20:58</span></span>
+          <span class="text">
+            <b><span data-l="de">Magic Find richtig nutzen</span><span data-l="en">Using Magic Find the right way</span></b>
+            <small>Syrma Gaming, 2026<span data-l="de">, englisch</span></small>
+            <small class="von"><span data-l="de">Tipp von</span><span data-l="en">Shared by</span> Kera</small></span></a></li>
+      </ul>
+    </section>
+    <section class="thema">
+      <h2>Links</h2>
+      <ul class="links">
+        <li>
+          <a data-l="de" href="https://wiki-de.guildwars2.com/wiki/Kartenabschluss#Weltenabschluss" target="_blank" rel="noopener">
+            <img src="bilder/link_welt.webp" width="192" height="144" alt="" loading="lazy">
+            <span class="text"><b>Map Completion</b><small>Weltenabschluss im Wiki</small>
+              <small class="von">Tipp von Firen</small></span></a>
+          <a data-l="en" href="https://wiki.guildwars2.com/wiki/Map_completion#World_completion" target="_blank" rel="noopener">
+            <img src="bilder/link_welt.webp" width="192" height="144" alt="" loading="lazy">
+            <span class="text"><b>Map completion</b><small>World completion on the wiki</small>
+              <small class="von">Shared by Firen</small></span></a></li>
+        <li>
+          <a data-l="de" href="https://wiki-de.guildwars2.com/wiki/Gilden-Reise/Ziele" target="_blank" rel="noopener">
+            <img src="bilder/link_gildenreise.webp" width="192" height="144" alt="" loading="lazy">
+            <span class="text"><b>Gilden-Reise (Guild Trek)</b><small>Alle 186 Orte mit Wegmarke im Wiki</small>
+              <small class="von">Tipp von Moschi</small></span></a>
+          <a data-l="en" href="https://wiki.guildwars2.com/wiki/Guild_Trek" target="_blank" rel="noopener">
+            <img src="bilder/link_gildenreise.webp" width="192" height="144" alt="" loading="lazy">
+            <span class="text"><b>Guild Trek</b><small>All 186 places with waypoint on the wiki</small>
+              <small class="von">Shared by Moschi</small></span></a></li>
+        <li>
+          <a data-l="de" href="https://gw2crafts.net/de/index.html" target="_blank" rel="noopener">
+            <img src="bilder/link_handwerk.webp" width="192" height="144" alt="" loading="lazy">
+            <span class="text"><b>Guide zum Berufeleveln</b><small>Schritt für Schritt bei GW2Crafts</small>
+              <small class="von">Tipp von Moschi</small></span></a>
+          <a data-l="en" href="https://gw2crafts.net/" target="_blank" rel="noopener">
+            <img src="bilder/link_handwerk.webp" width="192" height="144" alt="" loading="lazy">
+            <span class="text"><b>Guide to leveling crafting</b><small>Step by step on GW2Crafts</small>
+              <small class="von">Shared by Moschi</small></span></a></li>
+        <li>
+          <a data-l="de" href="https://guildnews.de/guide-legendaeres-schild-shuushaduu/" target="_blank" rel="noopener">
+            <img src="bilder/link_shuushaduu.webp" width="192" height="144" alt="" loading="lazy">
+            <span class="text"><b>Shuushaduu</b><small>Der legendäre Schild bei GuildNews</small>
+              <small class="von">Tipp von Moschi</small></span></a>
+          <a data-l="en" href="https://wiki.guildwars2.com/wiki/Shooshadoo" target="_blank" rel="noopener">
+            <img src="bilder/link_shuushaduu.webp" width="192" height="144" alt="" loading="lazy">
+            <span class="text"><b>Shooshadoo</b><small>The legendary shield on the wiki</small>
+              <small class="von">Shared by Moschi</small></span></a></li>
+        <li><a href="https://guildjen.com/shipwreck-strand-achievements-guide/" target="_blank" rel="noopener">
+          <img src="bilder/link_wracks.webp" width="192" height="144" alt="" loading="lazy">
+          <span class="text">
+            <b>Shipwreck Strand Mastery</b>
+            <small><span data-l="de">Strand der Wracks bei GuildJen, englisch</span><span data-l="en">All achievements on GuildJen</span></small>
+            <small class="von"><span data-l="de">Tipp von</span><span data-l="en">Shared by</span> Firen</small></span></a></li>
+        <li><a href="https://gw3hq.com/hall-of-monuments" target="_blank" rel="noopener">
+          <img src="bilder/link_monumente.webp" width="192" height="144" alt="" loading="lazy">
+          <span class="text">
+            <b>GW3 Hall of Monuments Planner</b>
+            <small><span data-l="de">Von Fans, englisch, mit extra API-Key</span><span data-l="en">Fan-made, use a separate
+              API key</span></small>
+            <small class="von"><span data-l="de">Tipp von</span><span data-l="en">Shared by</span> Firen</small></span></a></li>
+      </ul>
+    </section>
+    <p id="nichts" class="einleitung" role="status" hidden>
+      <span data-l="de">Dazu gibt es noch keinen Guide. Frag im Discord nach.</span>
+      <span data-l="en">There is no guide on that yet. Ask on Discord.</span>
+    </p>
+  </section>
+
+  <a id="zurueck" href="#">← <span data-l="de">Alle Guides</span><span data-l="en">All guides</span></a>
+
+  <article id="karte">
+    <header class="bild">
+      <img src="bilder/karte.webp" width="1600" height="800" alt="" loading="lazy">
+      <img class="sticker" src="bilder/sticker.webp" width="320" height="354" alt="Hamtaro approves!" loading="lazy">
+      <h1><span data-l="de">Karten-Kommunikation!</span><span data-l="en">Map communication!</span></h1>
+      <p><span data-l="de"><b>Taharos</b> Nice to know für GW2-Beginner</span><span data-l="en"><b>Taharo’s</b> Nice to know for
+        GW2 beginners</span></p>
+    </header>
+    <p class="einleitung" data-l="de">Wo wollte ich denn nochmal hin? Ach Mensch, immer wieder die Karte aufmachen und gucken nervt.
+      <b>Das muss nicht sein!</b></p>
+    <p class="einleitung" data-l="en">Where did I want to go again? Oh man, opening the map and checking all the time is annoying.
+      <b>It doesn’t have to be like that!</b></p>
+    <section class="karte mitbild breit">
+      <div class="ausschnitt">
+        <img src="bilder/karte_ausschnitt.webp" width="900" height="600" alt="" loading="lazy">
+        <svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path class="stern" transform="translate(700 340)" d="M0-52 5-11 21-21 11-5 52 0 11 5 21 21 5 11 0 52-5 11-21 21-11 5-52 0-11-5-21-21-5-11z"/></svg>
+      </div>
+      <div>
+        <h2><span data-l="de">Ich präsentiere: die persönliche Kartenmarkierung!</span><span data-l="en">May I present: your personal
+          map marker!</span></h2>
+        <p class="tasten"><kbd>Alt</kbd> +
+          <svg class="maus" viewBox="0 0 24 34" aria-hidden="true"><path class="taste" d="M11 2v12H2v-3a9 9 0 0 1 9-9z"/>
+            <rect x="1.5" y="1.5" width="21" height="31" rx="10.5"/><path d="M12 2v12M2 14h20"/></svg>
+          <span data-l="de">Linksklick</span><span data-l="en">left click</span></p>
+        <p data-l="de">Gehe mit <kbd>M</kbd> auf die Karte, halte die Maus über die gewünschte Position und drücke
+          <kbd>Alt</kbd> und klicke auf die Karte → Zack, ein grauer Stern erscheint!</p>
+        <p data-l="en">Open the map with <kbd>M</kbd>, hold the mouse over the spot you want, press <kbd>Alt</kbd> and click on the
+          map → bam, a grey star appears!</p>
+        <small><span data-l="de">Setzt einen dauerhaften Stern auf der Karte.</span><span data-l="en">Puts a permanent star on the
+          map.</span></small>
+      </div>
+    </section>
+
+    <h2><span data-l="de">Nächste Funktion:</span><span data-l="en">Next feature:</span></h2>
+    <div class="karten">
+      <ul class="gespraech">
+        <li><span data-l="de">„Da!“</span><span data-l="en">“There!”</span></li>
+        <li><span data-l="de">„Wo?“</span><span data-l="en">“Where?”</span></li>
+        <li><span data-l="de">„Na da, neben der Burg auf der Map!“</span><span data-l="en">“Well, there, next to the castle on the
+          map!”</span></li>
+        <li><span data-l="de">„Ich weiß nicht, was du meinst …“</span><span data-l="en">“I don’t know what you mean …”</span></li>
+      </ul>
+      <div class="antwort">
+        <p data-l="de">Auch da können wir Abhilfe schaffen:<br><b>Pingen und Zeichnen in der Map.</b></p>
+        <p data-l="en">We can help with that too:<br><b>pinging and drawing on the map.</b></p>
+      </div>
+      <section class="karte mitbild">
+        <div class="ausschnitt">
+          <img src="bilder/karte_ausschnitt.webp" width="900" height="600" alt="" loading="lazy">
+          <svg viewBox="0 0 900 600" aria-hidden="true">
+            <circle class="ping" cx="700" cy="340" r="17"/><circle class="welle" cx="700" cy="340" r="52"/></svg>
+        </div>
+        <div>
+          <h3><span data-l="de">Pingen (in Gruppe)</span><span data-l="en">Pinging (in a group)</span></h3>
+          <p class="tasten"><kbd>Shift</kbd> +
+            <svg class="maus" viewBox="0 0 24 34" aria-hidden="true"><path class="taste" d="M11 2v12H2v-3a9 9 0 0 1 9-9z"/>
+              <rect x="1.5" y="1.5" width="21" height="31" rx="10.5"/><path d="M12 2v12M2 14h20"/></svg>
+            <span data-l="de">Klick</span><span data-l="en">click</span></p>
+          <p data-l="de">Öffne die Karte (<kbd>M</kbd>) oder halte den Cursor auf deine Minimap in der Bildschirmecke. Nun drücke
+            <kbd>Shift</kbd> (Großschreibtaste) und klicke in die Map.</p>
+          <p data-l="en">Open the map (<kbd>M</kbd>) or hold the cursor on your minimap in the corner of the screen. Now press
+            <kbd>Shift</kbd> (the key for capital letters) and click on the map.</p>
+          <p data-l="de">Ein roter Ping mit akustischer Benachrichtigung erscheint.</p>
+          <p data-l="en">A red ping with a sound appears.</p>
+        </div>
+      </section>
+      <section class="karte mitbild">
+        <div class="ausschnitt">
+          <img src="bilder/karte_ausschnitt.webp" width="900" height="600" alt="" loading="lazy">
+          <svg viewBox="0 0 900 600" aria-hidden="true">
+            <path class="strich" pathLength="1" d="M40 235C130 175 190 172 270 174S390 150 412 172 432 262 464 335"/></svg>
+        </div>
+        <div>
+          <h3><span data-l="de">Das Zeichnen! (in Gruppe)</span><span data-l="en">Drawing! (in a group)</span></h3>
+          <p class="tasten"><kbd>Shift</kbd> +
+            <svg class="maus" viewBox="0 0 24 34" aria-hidden="true"><path class="taste" d="M11 2v12H2v-3a9 9 0 0 1 9-9z"/>
+              <rect x="1.5" y="1.5" width="21" height="31" rx="10.5"/><path d="M12 2v12M2 14h20"/></svg>
+            <span data-l="de">halten und ziehen, auf der Minimap mit</span><span data-l="en">hold and drag, on the minimap
+              with</span>
+            <svg class="maus" viewBox="0 0 24 34" aria-hidden="true"><path class="taste" d="M13 2v12h9v-3a9 9 0 0 0-9-9z"/>
+              <rect x="1.5" y="1.5" width="21" height="31" rx="10.5"/><path d="M12 2v12M2 14h20"/></svg></p>
+          <p data-l="de">Hierfür zieht ihr nun auf der großen Map mit <kbd>Shift</kbd> + Linksklick die Maus, um zu zeichnen, und in
+            der Minimap mit Rechtsklick.</p>
+          <p data-l="en">To draw, drag the mouse with <kbd>Shift</kbd> + left click on the big map, and with right click on the
+            minimap.</p>
+          <p data-l="de"><b>Wichtig!</b> Das Zeichnen bleibt nur ein paar Sekunden bestehen! Einkreisen, Richtungsweisung etc. somit
+            kein Problem.</p>
+          <p data-l="en"><b>Important!</b> The drawing only stays for a few seconds! So circling things, pointing out directions etc.
+            is no problem.</p>
+        </div>
+      </section>
+    </div>
+    <p class="gruss" data-l="de">🧠 Viel Spaß beim Ausprobieren.<br>Euer Mentor Taharo 😎👍</p>
+    <p class="gruss" data-l="en">🧠 Have fun trying it out.<br>Your mentor Taharo 😎👍</p>
+  </article>
+
+  <article id="webseiten">
+    <header class="bild">
+      <img src="bilder/webseiten.webp" width="1600" height="800" alt="" loading="lazy">
+      <img class="sticker" src="bilder/sticker.webp" width="320" height="354" alt="Hamtaro approves!" loading="lazy">
+      <h1><span data-l="de">Die wichtigsten Webseiten für Guild Wars 2</span><span data-l="en">The most important websites for Guild
+        Wars 2</span></h1>
+      <p><span data-l="de">Guides und Hilfestellungen von <b>Taharo</b></span><span data-l="en">Guides and help by
+        <b>Taharo</b></span></p>
+    </header>
+    <ul class="karten">
+      <li class="karte ziel">
+        <p class="adresse">gw2efficiency.com</p>
+        <div class="kopf">
+          <img src="https://render.guildwars2.com/file/98457F504BA2FAC8457F532C4B30EDC23929ACF9/619316.png" alt="" loading="lazy">
+          <h3><a href="https://gw2efficiency.com/" target="_blank" rel="noopener">GW2Efficiency</a></h3>
+        </div>
+        <p data-l="de"><b>Eine der umfangreichsten Webseiten rund um Guild Wars 2.</b></p>
+        <p data-l="en"><b>One of the most extensive websites around Guild Wars 2.</b></p>
+        <p class="regel" data-l="de"><b>Disclaimer:</b> Für eine vollständige Nutzung muss eine Verknüpfung zwischen dem GW2-Account
+          und der Webseite bestehen!</p>
+        <p class="regel" data-l="en"><b>Disclaimer:</b> to use it fully, your GW2 account has to be linked to the website!</p>
+        <ul class="liste">
+          <li><span data-l="de">Übersicht über eure Charaktere, Ausrüstung und Inventare.</span><span data-l="en">An overview of your
+            characters, gear and inventories.</span></li>
+          <li><span data-l="de">Verfolgung von Erfolgen und Sammlungen.</span><span data-l="en">Tracking of achievements and
+            collections.</span></li>
+          <li><span data-l="de">Materialien und Lagerbestände im Blick behalten.</span><span data-l="en">Keep an eye on materials and
+            storage.</span></li>
+          <li><span data-l="de">Kostenberechnung für Crafting und legendäre Ausrüstung.</span><span data-l="en">Cost calculation for
+            crafting and legendary gear.</span></li>
+          <li><span data-l="de">Unterstützung bei der Planung eurer nächsten Ziele.</span><span data-l="en">Help with planning your
+            next goals.</span></li>
+        </ul>
+      </li>
+      <li class="karte ziel">
+        <p class="adresse">wiki.guildwars2.com</p>
+        <div class="kopf">
+          <img src="https://render.guildwars2.com/file/1932B731E2F70F2F1E3D453A4B7C26B24CF647C0/603246.png" alt="" loading="lazy">
+          <h3><a href="https://wiki.guildwars2.com/wiki/Main_Page" target="_blank" rel="noopener">Guild Wars 2 Wiki</a></h3>
+        </div>
+        <p data-l="de"><b>Das Wiki ist die erste Anlaufstelle, wenn ihr Informationen zu nahezu allen Inhalten des Spiels
+          sucht.</b></p>
+        <p data-l="en"><b>The wiki is the first port of call when you are looking for information on almost anything in the
+          game.</b></p>
+        <ul class="liste">
+          <li><span data-l="de">Informationen zu Events, Karten und NPCs.</span><span data-l="en">Information on events, maps and
+            NPCs.</span></li>
+          <li><span data-l="de">Erklärungen zu Klassen, Fertigkeiten und Spielmechaniken.</span><span data-l="en">Explanations of
+            professions, skills and game mechanics.</span></li>
+          <li><span data-l="de">Sammlungen, Erfolge und Gegenstände.</span><span data-l="en">Collections, achievements and
+            items.</span></li>
+          <li><span data-l="de">Quest- und Eventbeschreibungen.</span><span data-l="en">Descriptions of quests and events.</span></li>
+          <li><span data-l="de">Allgemeine Informationen zu Erweiterungen und Spielinhalten.</span><span data-l="en">General
+            information on expansions and game content.</span></li>
+        </ul>
+      </li>
+      <li class="karte ziel">
+        <p class="adresse">snowcrows.com</p>
+        <div class="kopf">
+          <img src="https://render.guildwars2.com/file/E00460A2CAD85D47406EAB4213D1010B3E80C9B0/42675.png" alt="" loading="lazy">
+          <h3><a href="https://snowcrows.com/" target="_blank" rel="noopener">Snow Crows</a></h3>
+        </div>
+        <p data-l="de"><b>Die Anlaufstelle für alle, die sich mit Builds und optimaler Charakterausrüstung beschäftigen
+          möchten.</b></p>
+        <p data-l="en"><b>The place to go for everyone who wants to look into builds and optimal gear.</b></p>
+        <ul class="liste">
+          <li><span data-l="de">Optimierte Builds für alle Klassen.</span><span data-l="en">Optimized builds for all
+            professions.</span></li>
+          <li><span data-l="de">Aktuelles Ranking des max. Schadens.</span><span data-l="en">Up-to-date ranking of the max.
+            damage.</span></li>
+          <li><span data-l="de">Empfehlungen für Ausrüstung, Runen und Sigille.</span><span data-l="en">Recommendations for gear,
+            runes and sigils.</span></li>
+          <li><span data-l="de">Skill-Rotationen und Erklärungen zur Spielweise.</span><span data-l="en">Skill rotations and
+            explanations of the playstyle.</span></li>
+          <li><span data-l="de">Builds für Raids und andere PvE-Inhalte, wie auch WvW.</span><span data-l="en">Builds for raids and
+            other PvE content, and for WvW too.</span></li>
+          <li><span data-l="de">Hilfreiche Guides, um das Maximum aus eurem Charakter herauszuholen.</span><span data-l="en">Helpful
+            guides to get the most out of your character.</span></li>
+        </ul>
+      </li>
+      <li class="karte ziel">
+        <p class="adresse">gw2crafts.net</p>
+        <div class="kopf">
+          <img src="https://render.guildwars2.com/file/5FE549CF38CE536D730631CE2EDEC7F95575B3DB/2699840.png" alt="" loading="lazy">
+          <h3><a data-l="de" href="https://gw2crafts.net/de/index.html" target="_blank" rel="noopener">GW2Crafts</a><a
+            data-l="en" href="https://gw2crafts.net/" target="_blank" rel="noopener">GW2Crafts</a></h3>
+        </div>
+        <p data-l="de"><b>Wer seine Handwerksberufe möglichst effizient leveln möchte, ist hier genau richtig.</b></p>
+        <p data-l="en"><b>If you want to level your crafting disciplines as efficiently as possible, this is the right place.</b></p>
+        <ul class="liste">
+          <li><span data-l="de">Schritt-für-Schritt-Anleitungen für alle Handwerksberufe.</span><span data-l="en">Step-by-step guides
+            for all crafting disciplines.</span></li>
+          <li><span data-l="de">Materiallisten für die einzelnen Herstellungsschritte.</span><span data-l="en">Lists of materials for
+            each crafting step.</span></li>
+          <li><span data-l="de">Berechnung der benötigten Materialien und Kosten.</span><span data-l="en">Calculation of the materials
+            and costs.</span></li>
+          <li><span data-l="de">Verschiedene Level-Routen für eure Handwerksberufe.</span><span data-l="en">Different leveling routes
+            for your crafting disciplines.</span></li>
+          <li><span data-l="de">Hilft dabei, Zeit und Gold beim Crafting zu sparen.</span><span data-l="en">Helps you save time and
+            gold when crafting.</span></li>
+        </ul>
+      </li>
+    </ul>
+    <p class="gruss" data-l="de">Sollten noch Links fehlen oder Ergänzungen mich erreichen, füge ich sie gerne an.</p>
+    <p class="gruss" data-l="en">If any links are missing or you have additions for me, I am happy to add them.</p>
+  </article>
+
+  <article id="wintertag">
+    <header class="bild">
+      <img src="bilder/wintertag.webp" width="1600" height="800" alt="" loading="lazy">
+      <img class="sticker" src="bilder/sticker.webp" width="320" height="354" alt="Hamtaro approves!" loading="lazy">
+      <h1><span data-l="de">Der Wintertag (Wintersday)</span><span data-l="en">Wintersday</span></h1>
+      <p><span data-l="de">Der komplette Event-Guide von <b>Taharo</b></span><span data-l="en">The complete event guide by
+        <b>Taharo</b></span></p>
+    </header>
+    <p class="einleitung" data-l="de"><b>„Hurray, hurray, it’s Wintersday“ ❄️</b><br>
+      Kleiner Geschichtseinstieg vorweg: Wintertag ist das jährliche Winterfest in Tyria, mit dem das Ende der Jahreszeit des
+      Kolosses und der Beginn des neuen tyrianischen Jahres gefeiert wird. Und das nun schon zum 14ten Mal!</p>
+    <p class="einleitung" data-l="en"><b>“Hurray, hurray, it’s Wintersday” ❄️</b><br>
+      A little history first: Wintersday is the annual winter festival in Tyria that celebrates the end of the Season of the Colossus and the beginning of the new Tyrian year. And
+      that for the 14th time already!</p>
+    <section class="karte mitbild breit">
+      <img src="bilder/karte_klein.webp" width="480" height="300" alt="" loading="lazy">
+      <div>
+        <h2><span data-l="de">Und wo??? 🤔</span><span data-l="en">And where??? 🤔</span></h2>
+        <p data-l="de">Der zentrale Veranstaltungsort ist <b>Götterfels (Divinity’s Reach)</b>. Wegpunkt für den Chat zum
+          Kopieren: 🗺️</p>
+        <p data-l="en">The main venue is <b>Divinity’s Reach</b>. Waypoint for the chat to copy: 🗺️</p>
+        <p><button class="code">[&amp;BCwDAAA=]</button>
+          <small role="status"><span data-l="de">anklicken kopiert</span><span data-l="en">click to copy</span></small></p>
+        <p data-l="de">In allen anderen Hauptstädten stehen Portale bereit, die euch direkt ins Festgetümmel bringen.</p>
+        <p data-l="en">In all the other capital cities there are portals that take you straight into the festivities.</p>
+        <small><span data-l="de">(Kleiner Hinweis: Der Wintertag 2026 findet vom 8.&nbsp;Dezember 2026 bis zum 5.&nbsp;Januar 2027
+          statt, also auch genug Zeit außerhalb der Festtage.)</span><span data-l="en">(Small note: Wintersday 2026 runs from
+          8&nbsp;December 2026 to 5&nbsp;January 2027, so there is enough time outside the holidays too.)</span></small>
+      </div>
+    </section>
+
+    <h2><span data-l="de">Hauptaktivitäten im Überblick</span><span data-l="en">Main activities at a glance</span>
+      <small><span data-l="de">(Hat hier jemand EVENTS gesagt?!)</span><span data-l="en">(Did someone say EVENTS?!)</span></small></h2>
+    <p class="absatz" data-l="de">Rund um den Kronpavillon und die Königliche Terrasse in Götterfels erwarten euch verschiedene
+      Minispiele und Instanzen:</p>
+    <p class="absatz" data-l="en">Around the Crown Pavilion and the Royal Terrace in Divinity’s Reach, various minigames and instances
+      are waiting for you:</p>
+    <ul class="karten vier schmal">
+      <li class="karte mitbild ziel">
+        <img src="bilder/tixx.webp" width="480" height="300" alt="" loading="lazy">
+        <div>
+          <h3><a data-l="de" href="https://wiki-de.guildwars2.com/wiki/Tixx'_Infinirarium" target="_blank"
+            rel="noopener">Tixx’ Infinirarium</a><a data-l="en" href="https://wiki.guildwars2.com/wiki/Tixx's_Infinirarium"
+            target="_blank" rel="noopener">Tixx’s Infinirarium</a></h3>
+          <p data-l="de">Ein dynamisches Verlies im Luftschiff des Asura-Spielzeugmachers Tixx. Arbeitet im Team zusammen, um
+            durchgedrehte Spielzeuge und fehlerhafte Maschinen in den Griff zu bekommen. Den Eingang findet ihr westlich des
+            Kronpavillons.</p>
+          <p data-l="en">A dynamic dungeon in the airship of the asura toymaker Tixx. Work as a team to get toys gone haywire and
+            faulty machines under control. You find the entrance west of the Crown Pavilion.</p>
+        </div>
+      </li>
+      <li class="karte mitbild ziel">
+        <img src="bilder/spielzeukalypse.webp" width="480" height="300" alt="" loading="lazy">
+        <div>
+          <h3><a data-l="de" href="https://wiki-de.guildwars2.com/wiki/Spielzeukalypse" target="_blank"
+            rel="noopener">Spielzeugokalypse (Toypocalypse)</a><a data-l="en" href="https://wiki.guildwars2.com/wiki/Toypocalypse"
+            target="_blank" rel="noopener">Toypocalypse</a></h3>
+          <p data-l="de">Ein Tower-Defense-Modus, bei dem ihr Tixx’ Geschenk-Dolyaks vor Wellen angreifender Spielzeuge beschützen
+            müsst. Sprecht mit dem Spielzeug-Hauptmann südlich des Kronpavillons.</p>
+          <p data-l="en">A tower defense mode in which you have to protect Tixx’s gift dolyaks from waves of attacking toys. Talk to
+            the toy captain south of the Crown Pavilion.</p>
+        </div>
+      </li>
+      <li class="karte mitbild ziel">
+        <img src="bilder/winterwunderland.webp" width="480" height="300" alt="" loading="lazy">
+        <div>
+          <h3><a data-l="de" href="https://wiki-de.guildwars2.com/wiki/Winterwunderland" target="_blank"
+            rel="noopener">Winterwunderland (Winter Wonderland)</a><a data-l="en"
+            href="https://wiki.guildwars2.com/wiki/Winter_Wonderland" target="_blank" rel="noopener">Winter Wonderland</a></h3>
+          <p data-l="de">Ein festliches Sprungrätsel mit drei verschiedenen Routen. Weicht explodierenden Geschenken aus und springt
+            über schmelzende Schneeflocken ins Ziel. Der Zugang befindet sich bei der Festlichen Jugend am Kronpavillon.</p>
+          <p data-l="en">A festive jumping puzzle with three different routes. Dodge exploding presents and jump across melting
+            snowflakes to the finish. You get in through the Festive Youth at the Crown Pavilion.</p>
+        </div>
+      </li>
+      <li class="karte mitbild ziel">
+        <img src="bilder/glockenspiel.webp" width="480" height="300" alt="" loading="lazy">
+        <div>
+          <h3><a data-l="de" href="https://wiki-de.guildwars2.com/wiki/Glockenspiel-Ensemble" target="_blank"
+            rel="noopener">Glockenspiel-Ensemble (Bell Choir Ensemble)</a><a data-l="en"
+            href="https://wiki.guildwars2.com/wiki/Bell_Choir_Ensemble" target="_blank" rel="noopener">Bell Choir Ensemble</a></h3>
+          <p data-l="de">Ein Rhythmus-Minispiel in einer verzauberten Schneekugel nahe der Königlichen Terrasse. Spielt gemeinsam mit
+            anderen Spielern bekannte Melodien nach.</p>
+          <p data-l="en">A rhythm minigame in an enchanted snow globe near the Royal Terrace. Play well-known melodies together with
+            other players.</p>
+        </div>
+      </li>
+      <li class="karte mitbild ziel">
+        <img src="bilder/schneeball.webp" width="480" height="300" alt="" loading="lazy">
+        <div>
+          <h3><a data-l="de" href="https://wiki-de.guildwars2.com/wiki/Schneeballkrawall" target="_blank"
+            rel="noopener">Schneeballschlacht (Snowball Mayhem)</a><a data-l="en"
+            href="https://wiki.guildwars2.com/wiki/Snowball_Mayhem" target="_blank" rel="noopener">Snowball Mayhem</a></h3>
+          <p data-l="de">Ein PvP-Modus im „Capture the Flag“-Stil. Wählt eine von drei Klassen (Unterstützer, Schwerer
+            Schütze oder Späher) und erobert Geschenke für euer Team.</p>
+          <p data-l="en">A PvP mode in “capture the flag” style. Choose one of three classes (supporter, heavy gunner or scout) and
+            capture presents for your team.</p>
+        </div>
+      </li>
+      <li class="karte mitbild ziel">
+        <img src="bilder/schneemaenner.webp" width="480" height="300" alt="" loading="lazy">
+        <div>
+          <h3><a data-l="de" href="https://wiki-de.guildwars2.com/wiki/Geheimer_Unterschlupf_der_Schneemänner" target="_blank"
+            rel="noopener">Geheimer Unterschlupf der Schneemänner (Secret Lair of the Snowmen)</a><a data-l="en"
+            href="https://wiki.guildwars2.com/wiki/Secret_Lair_of_the_Snowmen" target="_blank" rel="noopener">Secret Lair of the
+            Snowmen</a></h3>
+          <p data-l="de">Eine Raid-Begegnung für Stufe-80-Spieler, bei der ihr in einem Einsatztrupp gegen Freezie antretet und sein
+            gefrorenes Herz heilen müsst. Das Portal liegt südwestlich des Kronpavillons.</p>
+          <p data-l="en">A raid encounter for level 80 players in which you take on Freezie in a squad and have to heal his frozen
+            heart. The portal is southwest of the Crown Pavilion.</p>
+        </div>
+      </li>
+      <li class="karte mitbild ziel">
+        <img class="vorn" src="bilder/schneefall.webp" width="480" height="300" alt="" loading="lazy">
+        <div>
+          <h3><a data-l="de" href="https://wiki-de.guildwars2.com/wiki/Zeitprüfung:_Schneefall-Sprint" target="_blank"
+            rel="noopener">Zeitrennen: Schneefall-Sprint (Snowfall Sprint)</a><a data-l="en"
+            href="https://wiki.guildwars2.com/wiki/Time_Trial:_Snowfall_Sprint" target="_blank" rel="noopener">Time Trial: Snowfall
+            Sprint</a></h3>
+          <p data-l="de">Ein Reittier-Rennen durch die verschneiten Straßen von Götterfels. Wer noch kein eigenes Reittier besitzt,
+            kann sich vor Ort für 10&nbsp;Silber einen Raptor leihen.</p>
+          <p data-l="en">A mount race through the snowy streets of Divinity’s Reach. If you don’t have a mount of your own yet, you
+            can rent a raptor on the spot for 10&nbsp;silver.</p>
+        </div>
+      </li>
+      <li class="karte mitbild ziel">
+        <img src="bilder/waisen.webp" width="480" height="300" alt="" loading="lazy">
+        <div>
+          <h3><a href="https://wiki.guildwars2.com/wiki/Orphan" target="_blank" rel="noopener"><span data-l="de">Spendenaktion für
+            Waisenkinder</span><span data-l="en">Donations for the orphans</span></a></h3>
+          <small><span data-l="de">(Link extra auf Englisch, weil dort eine Karte mit den Orten drauf ist)</span><span
+            data-l="en">(There is a map with the places on it)</span></small>
+          <p data-l="de">Kauft bei den Seraphen der Wohltätigkeitskorps im Kronpavillon Geschenkpapier, verpackt damit Gegenstände aus
+            den Wintertags-Aktivitäten und verteilt sie an die Waisenkinder in ganz Götterfels, um viel Karma zu verdienen.</p>
+          <p data-l="en">Buy wrapping paper from the Charity Corps Seraph in the Crown Pavilion, wrap up items from the Wintersday
+            activities and hand them out to the orphans all over Divinity’s Reach to earn a lot of karma.</p>
+        </div>
+      </li>
+    </ul>
+
+    <h2><span data-l="de">Weitere Aktivitäten &amp; Nebenevents/Dailies!</span><span data-l="en">More activities &amp; side
+      events/dailies!</span>
+      <small><span data-l="de">(Wir fangen ja gerade erst an!)</span><span data-l="en">(We are only just getting
+        started!)</span></small></h2>
+    <p class="absatz" data-l="de">Neben den großen Minispielen, falls ihr dann noch genug Puste habt, gibt es in der offenen Welt und
+      den kompetitiven Modi noch mehr zu tun:</p>
+    <p class="absatz" data-l="en">Besides the big minigames, if you still have enough breath left, there is even more to do in the open
+      world and the competitive modes:</p>
+    <ul class="karten drei">
+      <li class="karte kopf ziel">
+        <img src="https://render.guildwars2.com/file/396029DEBBB49135915104913919247A56EFB9D0/681019.png" alt="" loading="lazy">
+        <div>
+          <h3><a data-l="de"
+            href="https://wiki-de.guildwars2.com/wiki/Helft_den_Notleidenden_von_Götterfels,_indem_Ihr_beim_Ho-Ho-Tron_spendet"
+            target="_blank" rel="noopener">Ho-Ho-Tron unterstützen</a><a data-l="en"
+            href="https://wiki.guildwars2.com/wiki/Aid_the_poor_of_Divinity's_Reach_by_donating_to_Ho-Ho-Tron" target="_blank"
+            rel="noopener">Support Ho-Ho-Tron</a></h3>
+          <p data-l="de">Nehmt am Gruppen-Event in Götterfels teil und spendet für die Bedürftigen der Stadt.</p>
+          <p data-l="en">Join the group event in Divinity’s Reach and donate for the needy of the city.</p>
+        </div>
+      </li>
+      <li class="karte kopf ziel">
+        <img src="https://render.guildwars2.com/file/0BB80C62242A6E45535C065D02B5D41807A8F3E9/924613.png" alt="" loading="lazy">
+        <div>
+          <h3><a data-l="de" href="https://wiki-de.guildwars2.com/wiki/Grawnk-Fütterung" target="_blank"
+            rel="noopener">Schnitzeljagd – Grawnk Mampf (Grawnk Munch)</a><a data-l="en"
+            href="https://wiki.guildwars2.com/wiki/Grawnk_Munch" target="_blank" rel="noopener">Scavenger hunt – Grawnk Munch</a></h3>
+          <p data-l="de">Bringt Blutstein-Delikatessen zu Grawnk.</p>
+          <p data-l="en">Bring bloodstone delicacies to Grawnk.</p>
+        </div>
+      </li>
+      <li class="karte kopf ziel">
+        <img src="https://render.guildwars2.com/file/F34E57A8AD6557030EA904FD0D5333B3BB7BA906/924605.png" alt="" loading="lazy">
+        <div>
+          <h3><a data-l="de" href="https://wiki-de.guildwars2.com/wiki/Für_die_Kinder!" target="_blank" rel="noopener">Sammlung – Für
+            die Kinder! (For the Children!)</a><a data-l="en" href="https://wiki.guildwars2.com/wiki/For_the_Children!"
+            target="_blank" rel="noopener">Collection – For the Children!</a></h3>
+          <p data-l="de">HIERZU machen wir sogar ein Gilden-EVENT! Findet 6 verlorene Ornamente in Truhen in ganz Tyria.</p>
+          <p data-l="en">We even have a guild EVENT for THIS ONE! Find 6 lost ornaments in chests all over Tyria.</p>
+        </div>
+      </li>
+      <li class="karte kopf">
+        <img src="https://render.guildwars2.com/file/420CE6DF804B1429750A115F9B6CEDA504A036F4/526220.png" alt="" loading="lazy">
+        <div>
+          <h3><span data-l="de">Tägliches Geschenk</span><span data-l="en">Daily gift</span></h3>
+          <p data-l="de">Holt euch jeden Tag ein kostenloses Geschenk direkt bei Spielzeugmacher Tixx ab.</p>
+          <p data-l="en">Pick up a free gift every day, straight from Toymaker Tixx.</p>
+        </div>
+      </li>
+      <li class="karte kopf">
+        <img src="https://render.guildwars2.com/file/CF9B01C377EFD1582EDF184C7B94CE64440BAED8/1322563.png" alt="" loading="lazy">
+        <div>
+          <h3>PvP &amp; WvW</h3>
+          <p data-l="de">Während des Events ist ein spezieller, wiederholbarer Wintertags-Belohnungspfad aktiv.</p>
+          <p data-l="en">During the event, a special, repeatable Wintersday reward track is active.</p>
+        </div>
+      </li>
+    </ul>
+
+    <p class="gruss" data-l="de">Mit 💕 gemacht, euer Taharo</p>
+    <p class="gruss" data-l="en">Made with 💕, your Taharo</p>
+
+    <h2><span data-l="de">UND wie immer … Nice to know:</span><span data-l="en">AND as always … Nice to know:</span>
+      <small><span data-l="de">Wichtige Währungen &amp; Belohnungen</span><span data-l="en">Important currencies &amp;
+        rewards</span></small></h2>
+    <p class="absatz" data-l="de">Fast jede Aktivität belohnt euch mit Wintertags-Geschenken sowie großen Mengen an Karma.</p>
+    <p class="absatz" data-l="en">Almost every activity rewards you with Wintersday Gifts as well as large amounts of karma.</p>
+    <div class="karten drei">
+      <section class="karte">
+        <div class="kopf">
+          <img src="https://render.guildwars2.com/file/49ED4FB19F2AA949946296493BF7AE7C28906DFF/66667.png" alt="" loading="lazy">
+          <h3><span data-l="de">Tipp zum Karma-Farmen</span><span data-l="en">Tip for farming karma</span></h3>
+        </div>
+        <p data-l="de">Da Karma die Hauptbelohnung des Events ist (insbesondere bei den Waisenkindern und im Glockenspiel), lohnt es
+          sich, vorab alle verfügbaren <a href="https://wiki-de.guildwars2.com/wiki/Karma" target="_blank"
+          rel="noopener">Karma-Verstärker</a> zu aktivieren.</p>
+        <p data-l="en">Since karma is the main reward of the event (especially from the orphans and the bell choir), it pays to
+          activate all the <a href="https://wiki.guildwars2.com/wiki/Karma" target="_blank" rel="noopener">karma boosters</a> you
+          have beforehand.</p>
+      </section>
+      <section class="karte">
+        <h3><span data-l="de">Event-Währungen</span><span data-l="en">Event currencies</span></h3>
+        <p data-l="de">Sammelt Schneeflocken und tauscht diese gegen Schneediamanten ein.</p>
+        <p data-l="en">Collect Snowflakes and trade them in for Snow Diamonds.</p>
+        <ul class="zutaten tausch">
+          <li><img src="https://render.guildwars2.com/file/F3023510F5EDEC640CA619BF3A74C3240BCFD129/1914828.png" alt="" loading="lazy">
+            <span data-l="de">Schneeflocken</span><span data-l="en">Snowflakes</span></li>
+          <li><img src="https://render.guildwars2.com/file/4E72696614D536500D093EE6C95FA9DD650E913B/1914827.png" alt="" loading="lazy">
+            <span data-l="de">Schneediamanten</span><span data-l="en">Snow Diamonds</span></li>
+        </ul>
+      </section>
+      <section class="karte">
+        <div class="kopf">
+          <img src="https://render.guildwars2.com/file/7A8071CFE930EBEBD60CA00BCC7A457039010956/3567650.png" alt="" loading="lazy">
+          <h3><span data-l="de">Händler</span><span data-l="en">Merchants</span></h3>
+        </div>
+        <p data-l="de">Im Kronpavillon stehen zahlreiche Seraphen der Wohltätigkeitskorps, bei denen ihr eure Währungen gegen
+          Mini-Pets, Waffenskins (wie die Immergrün-Waffen oder Raureif-Waffen), Tonika, Gilden-Dekorationen und
+          Handwerksmaterialien eintauschen könnt.</p>
+        <p data-l="en">In the Crown Pavilion there are plenty of Charity Corps Seraph where you can trade your currencies for minis,
+          weapon skins (like the Wintergreen or Rimed Verdant weapons), tonics, guild decorations and crafting materials.</p>
+      </section>
+    </div>
+    <p class="gruss" data-l="de">Euch allen einen schönen Wintertag!</p>
+    <p class="gruss" data-l="en">A happy Wintersday to you all!</p>
+  </article>
+
+  <article id="segen">
+    <header class="bild">
+      <img src="bilder/segen.webp" width="1024" height="512" alt="" loading="lazy">
+      <h1><span data-l="de">Quickness &amp; Alacrity in Squads</span><span data-l="en">Quickness &amp; Alacrity in squads</span></h1>
+      <p><span data-l="de">Beitrag von</span><span data-l="en">Post by</span> <b>Moschi</b></p>
+    </header>
+    <p class="einleitung" data-l="de">In Guild Wars 2 (GW2) gilt für die Segen (Boons) Alacrity (Eifer) und Quickness
+      (Schnelligkeit) das sogenannte <b>Subgruppen-Prinzip</b>.</p>
+    <p class="einleitung" data-l="en">In Guild Wars 2 (GW2), the boons Alacrity and Quickness follow what is called the <b>subgroup
+      principle</b>.</p>
+
+    <h2><span data-l="de">Reichweiten- und Subgruppen-Priorität</span><span data-l="en">Range and subgroup priority</span></h2>
+    <p class="absatz" data-l="de">Wenn ein Spieler einen Segen verteilt, sucht das Spiel in einem festen Schema nach Zielen (in der
+      Regel für maximal 5&nbsp;Personen):</p>
+    <p class="absatz" data-l="en">When a player hands out a boon, the game looks for targets in a fixed order (usually for up to 5
+      people):</p>
+    <ol class="karten drei">
+      <li class="karte">
+        <svg class="szene" viewBox="0 0 300 60" aria-hidden="true">
+          <g class="an"><rect x="2" y="12" width="108" height="36" rx="18"/><path d="M20 30h.01M38 30h.01M56 30h.01M74 30h.01M92 30h.01"/></g>
+          <g><rect x="122" y="12" width="108" height="36" rx="18"/><path d="M140 30h.01M158 30h.01M176 30h.01M194 30h.01M212 30h.01"/></g>
+          <g><path d="M250 20h.01M270 42h.01M288 24h.01"/></g></svg>
+        <h3><span data-l="de">Priorität 1</span><span data-l="en">Priority 1</span></h3>
+        <p data-l="de">Spieler in der eigenen Subgruppe (die sich in Reichweite befinden).</p>
+        <p data-l="en">Players in your own subgroup (who are in range).</p>
+      </li>
+      <li class="karte">
+        <svg class="szene" viewBox="0 0 300 60" aria-hidden="true">
+          <g><rect x="2" y="12" width="108" height="36" rx="18"/><path d="M20 30h.01M38 30h.01M56 30h.01"/></g>
+          <g class="an"><rect x="122" y="12" width="108" height="36" rx="18"/><path d="M140 30h.01M158 30h.01M176 30h.01M194 30h.01M212 30h.01"/></g>
+          <g><path d="M250 20h.01M270 42h.01M288 24h.01"/></g></svg>
+        <h3><span data-l="de">Priorität 2</span><span data-l="en">Priority 2</span></h3>
+        <p data-l="de">Spieler im selben Squad (andere Subgruppen), falls die eigene Subgruppe weniger als 5&nbsp;Personen hat oder außerhalb
+          der Reichweite ist.</p>
+        <p data-l="en">Players in the same squad (other subgroups), if your own subgroup has fewer than 5 people or is out of
+          range.</p>
+      </li>
+      <li class="karte">
+        <svg class="szene" viewBox="0 0 300 60" aria-hidden="true">
+          <g><rect x="2" y="12" width="108" height="36" rx="18"/><path d="M20 30h.01M38 30h.01M56 30h.01"/></g>
+          <g><rect x="122" y="12" width="108" height="36" rx="18"/><path d="M140 30h.01"/></g>
+          <g class="an"><path d="M250 20h.01M270 42h.01M288 24h.01"/></g></svg>
+        <h3><span data-l="de">Priorität 3</span><span data-l="en">Priority 3</span></h3>
+        <p data-l="de">Squad-fremde Verbündete / Open-World-Spieler.</p>
+        <p data-l="en">Allies outside the squad / open world players.</p>
+      </li>
+    </ol>
+
+    <h2><span data-l="de">Warum Alac und Quick zusammen in die Subgruppe müssen</span><span data-l="en">Why Alac and Quick have to be
+      in the subgroup together</span></h2>
+    <p class="absatz" data-l="de">Sowohl Alacrity als auch Quickness sind essenzielle Segen, um den Schaden (DPS) und die Heilung der
+      Gruppe zu maximieren. Da die Segensanwender (Boon Providers) ihre Segen primär an ihre eigene 5er-Subgruppe abgeben, muss sich
+      die Subgruppe die beiden Supporter aufteilen:</p>
+    <p class="absatz" data-l="en">Both Alacrity and Quickness are essential boons for maximizing the damage (DPS) and the healing of
+      the group. Since the boon providers give their boons primarily to their own subgroup of 5, the two supporters have to share a
+      subgroup:</p>
+    <ul class="karten drei">
+      <li class="karte kopf">
+        <img src="https://render.guildwars2.com/file/D4AB6401A6D6917C3D4F230764452BCCE1035B0D/1012835.png" alt="" loading="lazy">
+        <div><h3><span data-l="de">1x Quickness-Provider</span><span data-l="en">1x Quickness provider</span></h3>
+          <p><span data-l="de">(z.&nbsp;B. qDPS oder qHeal)</span><span data-l="en">(e.g. qDPS or qHeal)</span></p></div></li>
+      <li class="karte kopf">
+        <img src="https://render.guildwars2.com/file/4FDAC2113B500104121753EF7E026E45C141E94D/1938787.png" alt="" loading="lazy">
+        <div><h3><span data-l="de">1x Alacrity-Provider</span><span data-l="en">1x Alacrity provider</span></h3>
+          <p><span data-l="de">(z.&nbsp;B. aDPS oder aHeal)</span><span data-l="en">(e.g. aDPS or aHeal)</span></p></div></li>
+      <li class="karte kopf">
+        <img src="https://render.guildwars2.com/file/E00460A2CAD85D47406EAB4213D1010B3E80C9B0/42675.png" alt="" loading="lazy">
+        <h3><span data-l="de">3x reines DPS</span><span data-l="en">3x pure DPS</span></h3></li>
+    </ul>
+    <section class="karte neben">
+      <ol class="trupp">
+        <li>
+          <img src="https://render.guildwars2.com/file/D4AB6401A6D6917C3D4F230764452BCCE1035B0D/1012835.png" alt="Quick" loading="lazy">
+          <img src="https://render.guildwars2.com/file/E00460A2CAD85D47406EAB4213D1010B3E80C9B0/42675.png" alt="DPS" loading="lazy">
+          <img src="https://render.guildwars2.com/file/E00460A2CAD85D47406EAB4213D1010B3E80C9B0/42675.png" alt="DPS" loading="lazy">
+          <img src="https://render.guildwars2.com/file/E00460A2CAD85D47406EAB4213D1010B3E80C9B0/42675.png" alt="DPS" loading="lazy">
+          <img src="https://render.guildwars2.com/file/E00460A2CAD85D47406EAB4213D1010B3E80C9B0/42675.png" alt="DPS" loading="lazy">
+          <small><span data-l="de">Subgruppe 1, <span class="falsch">ohne Alacrity</span></span><span
+            data-l="en">Subgroup 1, <span class="falsch">no Alacrity</span></span></small></li>
+        <li>
+          <img src="https://render.guildwars2.com/file/4FDAC2113B500104121753EF7E026E45C141E94D/1938787.png" alt="Alac" loading="lazy">
+          <img src="https://render.guildwars2.com/file/E00460A2CAD85D47406EAB4213D1010B3E80C9B0/42675.png" alt="DPS" loading="lazy">
+          <img src="https://render.guildwars2.com/file/E00460A2CAD85D47406EAB4213D1010B3E80C9B0/42675.png" alt="DPS" loading="lazy">
+          <img src="https://render.guildwars2.com/file/E00460A2CAD85D47406EAB4213D1010B3E80C9B0/42675.png" alt="DPS" loading="lazy">
+          <img src="https://render.guildwars2.com/file/E00460A2CAD85D47406EAB4213D1010B3E80C9B0/42675.png" alt="DPS" loading="lazy">
+          <small><span data-l="de">Subgruppe 2, <span class="falsch">ohne Quickness</span></span><span
+            data-l="en">Subgroup 2, <span class="falsch">no Quickness</span></span></small></li>
+      </ol>
+      <div>
+        <p data-l="de"><b>Wenn z.&nbsp;B. der Quickness-Provider in Subgruppe 1 ist und der Alacrity-Provider in Subgruppe 2, passiert
+          Folgendes:</b></p>
+        <p data-l="en"><b>If, for example, the Quickness provider is in subgroup 1 and the Alacrity provider in subgroup 2, this is what
+          happens:</b></p>
+        <p data-l="de">Der Quickness-Spieler gibt Quickness an Subgruppe 1 ab. Subgruppe 1 bekommt aber kein Alacrity, weil der
+          Alacrity-Spieler in Subgruppe 2 vorrangig seine eigenen Subgruppen-Mitglieder versorgt.</p>
+        <p data-l="en">The Quickness player gives Quickness to subgroup 1. But subgroup 1 gets no Alacrity, because the Alacrity player
+          in subgroup 2 takes care of the members of their own subgroup first.</p>
+        <p data-l="de">Die Spieler in Subgruppe 1 würden somit ohne Alacrity dastehen (und Subgruppe 2 ohne Quickness).</p>
+        <p data-l="en">So the players in subgroup 1 would be left without Alacrity (and subgroup 2 without Quickness).</p>
+      </div>
+    </section>
+
+    <h2><span data-l="de">Zusammenfassung</span><span data-l="en">Summary</span></h2>
+    <section class="karte neben">
+      <ol class="trupp">
+        <li>
+          <img src="https://render.guildwars2.com/file/D4AB6401A6D6917C3D4F230764452BCCE1035B0D/1012835.png" alt="Quick" loading="lazy">
+          <img src="https://render.guildwars2.com/file/4FDAC2113B500104121753EF7E026E45C141E94D/1938787.png" alt="Alac" loading="lazy">
+          <img src="https://render.guildwars2.com/file/E00460A2CAD85D47406EAB4213D1010B3E80C9B0/42675.png" alt="DPS" loading="lazy">
+          <img src="https://render.guildwars2.com/file/E00460A2CAD85D47406EAB4213D1010B3E80C9B0/42675.png" alt="DPS" loading="lazy">
+          <img src="https://render.guildwars2.com/file/E00460A2CAD85D47406EAB4213D1010B3E80C9B0/42675.png" alt="DPS" loading="lazy">
+          <small class="richtig"><span data-l="de">100&nbsp;% Uptime</span><span data-l="en">100% uptime</span></small></li>
+      </ol>
+      <p data-l="de">Damit alle 5&nbsp;Spieler einer Untergruppe permanent beide Hauptsegen (Quickness + Alacrity) ohne Unterbrechung
+        (100&nbsp;% Uptime) erhalten, müssen sich ein Quickness-Spender und ein Alacrity-Spender zusammen mit den 3&nbsp;DPS-Spielern in
+        derselben Subgruppe befinden.</p>
+      <p data-l="en">For all 5 players of a subgroup to have both main boons (Quickness + Alacrity) permanently and without a break
+        (100% uptime), one Quickness provider and one Alacrity provider have to be in the same subgroup together with the 3 DPS
+        players.</p>
+    </section>
+  </article>
+
+  <article id="kombos">
+    <header class="bild">
+      <img src="bilder/kombos.webp" width="1600" height="800" alt="" loading="lazy">
+      <img class="sticker" src="bilder/sticker.webp" width="320" height="354" alt="Hamtaro approves!" loading="lazy">
+      <h1><span data-l="de">Waffen-Kombos</span><span data-l="en">Weapon combos</span></h1>
+      <p><span data-l="de">Kombofelder &amp; Kombi-Finisher von <b>Taharo</b></span><span data-l="en">Combo fields &amp; combo
+        finishers by <b>Taharo</b></span></p>
+    </header>
+    <p class="einleitung" data-l="de">Das Kombosystem gehört zu den wichtigsten Kampfmechaniken in Guild Wars 2. Richtig eingesetzt
+      kannst du damit beispielsweise Heilung erzeugen, Verbündete schützen, Gegner schwächen oder zusätzlichen Schaden
+      verursachen.</p>
+    <p class="einleitung" data-l="en">The combo system is one of the most important combat mechanics in Guild Wars 2. Used the right
+      way, you can use it to create healing, protect allies, weaken enemies or deal extra damage, for example.</p>
+
+    <h2><span data-l="de">Und wie geht das jetzt?</span><span data-l="en">And how does that work?</span></h2>
+    <p class="absatz" data-l="de">Kurz und knapp: Einige Fähigkeiten besitzen in ihrer Beschreibung das Wort <b>Kombofeld</b> und
+      andere das Wort <b>Kombofinisher</b>. Achte auf dieses Symbol:
+      <img src="https://render.guildwars2.com/file/59E0DB6A699810641C959926ADFEF73E08CC255B/156655.png" alt="" loading="lazy">.
+      Setzt du nun in einem Kombofeld einen Finisher ein, passiert ein Zusatzeffekt.</p>
+    <p class="absatz" data-l="en">In a nutshell: some skills have the words <b>combo field</b> in their description and others the
+      words <b>combo finisher</b>. Look out for this symbol:
+      <img src="https://render.guildwars2.com/file/59E0DB6A699810641C959926ADFEF73E08CC255B/156655.png" alt="" loading="lazy">.
+      If you now use a finisher in a combo field, an extra effect happens.</p>
+
+    <p class="gross" data-l="de">Kombofeld <i>+</i> Kombi-Finisher <i>=</i> Zusatzeffekt
+      <small>„Gemeinsam sind wir FEUER EXPLOSION! stark!“</small></p>
+    <p class="gross" data-l="en">Combo field <i>+</i> combo finisher <i>=</i> extra effect
+      <small>“Together we are FIRE EXPLOSION! strong!”</small></p>
+
+    <h2><span data-l="de">Ein Beispiel:</span><span data-l="en">An example:</span></h2>
+    <ol class="karten schmal folge formel">
+      <li class="karte mitbild">
+        <div class="feld"><img src="bilder/feld_feuer.webp" width="320" height="320" alt="" loading="lazy"></div>
+        <div>
+          <p data-l="de">Du erzeugst ein Feuerfeld.</p>
+          <p data-l="en">You create a fire field.</p>
+        </div>
+      </li>
+      <li class="karte mitbild">
+        <div class="feld">
+          <img src="bilder/feld_feuer.webp" width="320" height="320" alt="" loading="lazy">
+          <svg viewBox="0 0 160 100" aria-hidden="true"><path d="M30 72C50 12 110 12 129 66M117 58l12 9 5-14"/></svg>
+        </div>
+        <div>
+          <p data-l="de">Du oder ein anderer Spieler verwendest einen Sprung-Finisher innerhalb des Feuerfeldes.</p>
+          <p data-l="en">You or another player uses a leap finisher inside the fire field.</p>
+        </div>
+      </li>
+      <li class="karte mitbild">
+        <div class="feld"><img class="aura" src="https://render.guildwars2.com/file/2FA9DF9D6BC17839BBEA14723F1C53D645DDB5E1/102852.png" alt="" loading="lazy"></div>
+        <div>
+          <p data-l="de">Du erhältst dadurch einen zusätzlichen Effekt: <b>Macht</b>.</p>
+          <p data-l="en">This gives you an additional effect: <b>Might</b>.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="einleitung" data-l="de">Das ist jedoch nicht das Einzige, was so ein Feuerfeld alles macht. Im Gegensatz zum Kombostart,
+      welcher immer ein Feld ist, gibt es 4&nbsp;Arten von Finishern:</p>
+    <p class="einleitung" data-l="en">But that is not the only thing a fire field does. Unlike the start of a combo, which is always a
+      field, there are 4 types of finishers:</p>
+    <ul class="karten vier schmal">
+      <li class="karte mitbild">
+        <div class="feld">
+          <img src="bilder/feld_feuer.webp" width="320" height="320" alt="" loading="lazy">
+          <svg viewBox="0 0 160 100" aria-hidden="true"><path d="M30 72C50 12 110 12 129 66M117 58l12 9 5-14"/></svg>
+        </div>
+        <div>
+          <h3><span data-l="de">Den Sprung</span><span data-l="en">The leap</span></h3>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/2FA9DF9D6BC17839BBEA14723F1C53D645DDB5E1/102852.png" alt="" loading="lazy">
+            <b><span data-l="de">Macht</span><span data-l="en">Might</span></b></p>
+          <p data-l="de">Aus dem Beispiel.</p>
+          <p data-l="en">From the example.</p>
+        </div>
+      </li>
+      <li class="karte mitbild">
+        <div class="feld">
+          <img src="bilder/feld_feuer.webp" width="320" height="320" alt="" loading="lazy">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <path d="M91 42a14 14 0 1 1-11-6M73 29l8 7-8 7M104 50h19M116 43l7 7-7 7M68 71 59 86M58 76l1 10 9-4M68 29 59 14M58 24l1-10 9 4"/></svg>
+        </div>
+        <div>
+          <h3><span data-l="de">Den Wirbel</span><span data-l="en">The whirl</span></h3>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/B47BF5803FED2718D7474EAF9617629AD068EE10/102849.png" alt="" loading="lazy">
+            <b><span data-l="de">Brennen</span><span data-l="en">Burning</span></b></p>
+        </div>
+      </li>
+      <li class="karte mitbild">
+        <div class="feld">
+          <img src="bilder/feld_feuer.webp" width="320" height="320" alt="" loading="lazy">
+          <svg viewBox="0 0 160 100" aria-hidden="true"><path d="M14 58 146 42M134 34l12 8-10 11"/></svg>
+        </div>
+        <div>
+          <h3><span data-l="de">Das physische Projektil</span><span data-l="en">The physical projectile</span></h3>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/B47BF5803FED2718D7474EAF9617629AD068EE10/102849.png" alt="" loading="lazy">
+            <b><span data-l="de">Brennen</span><span data-l="en">Burning</span></b></p>
+          <p data-l="de">Besonderheit hier: Es reicht auch, wenn es das Kombofeld durchfliegt, es muss nicht im Feld landen.</p>
+          <p data-l="en">Special here: it is enough if it flies through the combo field, it doesn’t have to land in it.</p>
+          <p data-l="de">Pfeil → durch Feuerfeld → Brennen-Stapel am Gegner.</p>
+          <p data-l="en">Arrow → through the fire field → stacks of Burning on the enemy.</p>
+        </div>
+      </li>
+      <li class="karte mitbild">
+        <div class="feld">
+          <img src="bilder/feld_feuer.webp" width="320" height="320" alt="" loading="lazy">
+          <svg viewBox="0 0 160 100" aria-hidden="true"><circle cx="80" cy="50" r="6" fill="#fff"/>
+            <path d="M80 36V22M80 64v14M66 50H52M94 50h14M70 40 60 30M90 40l10-10M70 60 60 70M90 60l10 10"/></svg>
+        </div>
+        <div>
+          <h3><span data-l="de">Und die Explosion</span><span data-l="en">And the blast</span></h3>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/2FA9DF9D6BC17839BBEA14723F1C53D645DDB5E1/102852.png" alt="" loading="lazy">
+            <b><span data-l="de">3-mal Macht</span><span data-l="en">3 stacks of Might</span></b></p>
+        </div>
+      </li>
+    </ul>
+    <p class="einleitung" data-l="de">Um hier nicht den Rahmen zu sprengen, habe ich hier mal den
+      <a href="https://wiki-de.guildwars2.com/wiki/Kombo" target="_blank" rel="noopener">Wikilink</a> angebracht. Dort sind die
+      verschiedenen Kombis nochmal aufgelistet. <b>Und nun los, probiert es aus und seht das wahre Potential eurer Fähigkeiten!</b></p>
+    <p class="einleitung" data-l="en">To keep this from getting out of hand, I have put the
+      <a href="https://wiki.guildwars2.com/wiki/Combo" target="_blank" rel="noopener">wiki link</a> here. It lists all the different
+      combos once more. <b>And now off you go, try it out and see the true potential of your skills!</b></p>
+
+    <h2><span data-l="de">Hier nochmal die möglichen Kombinationen</span><span data-l="en">Here are the possible combinations once
+      more</span></h2>
+    <ul class="karten drei">
+      <li class="karte kombi">
+        <img src="bilder/feld_feuer.webp" width="320" height="320" alt="" loading="lazy">
+        <div>
+          <h3><span data-l="de">Feuer</span><span data-l="en">Fire</span></h3>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/2FA9DF9D6BC17839BBEA14723F1C53D645DDB5E1/102852.png" alt="" loading="lazy">
+            <span><b><span data-l="de">3-mal Macht</span><span data-l="en">3 stacks of Might</span></b> <small><span data-l="de">Explosion</span><span data-l="en">Blast</span></small></span></p>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/2E7050E44690AFE0A396FA0DAD526699392743F3/2261521.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Feueraura</span><span data-l="en">Fire Aura</span></b> <small><span data-l="de">Sprung</span><span data-l="en">Leap</span></small></span></p>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/B47BF5803FED2718D7474EAF9617629AD068EE10/102849.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Brennen</span><span data-l="en">Burning</span></b> <small><span data-l="de">Projektil, Wirbel</span><span data-l="en">Projectile, Whirl</span></small></span></p>
+        </div>
+      </li>
+      <li class="karte kombi">
+        <img src="bilder/feld_blitz.webp" width="320" height="320" alt="" loading="lazy">
+        <div>
+          <h3><span data-l="de">Blitz</span><span data-l="en">Lightning</span></h3>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/20CFC14967E67F7A3FD4A4B8722B4CF5B8565E11/102836.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Eile</span><span data-l="en">Swiftness</span></b> <small><span data-l="de">Explosion</span><span data-l="en">Blast</span></small></span></p>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/9AE125E930C92FEA0DD99E7EBAEDE4CF5EC556B6/433474.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Benommenheit</span><span data-l="en">Daze</span></b> <small><span data-l="de">Sprung</span><span data-l="en">Leap</span></small></span></p>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/3A394C1A0A3257EB27A44842DDEEF0DF000E1241/102850.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Verwundbarkeit</span><span data-l="en">Vulnerability</span></b> <small><span data-l="de">Projektil, Wirbel</span><span data-l="en">Projectile, Whirl</span></small></span></p>
+        </div>
+      </li>
+      <li class="karte kombi">
+        <img src="bilder/feld_licht.webp" width="320" height="320" alt="" loading="lazy">
+        <div>
+          <h3><span data-l="de">Licht</span><span data-l="en">Light</span></h3>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/9352ED3244417304995F26CB01AE76BB7E547052/156661.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Zustand entfernen</span><span data-l="en">Condition removal</span></b> <small><span data-l="de">Explosion</span><span data-l="en">Blast</span></small></span></p>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/62405ED2322E80A4A95663BA6C6804DB0962E6B0/867451.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Lichtaura</span><span data-l="en">Light Aura</span></b> <small><span data-l="de">Sprung</span><span data-l="en">Leap</span></small></span></p>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/9352ED3244417304995F26CB01AE76BB7E547052/156661.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Zustand entfernen</span><span data-l="en">Condition removal</span></b> <small><span data-l="de">Projektil, Wirbel</span><span data-l="en">Projectile, Whirl</span></small></span></p>
+        </div>
+      </li>
+      <li class="karte kombi">
+        <img src="bilder/feld_wasser.webp" width="320" height="320" alt="" loading="lazy">
+        <div>
+          <h3><span data-l="de">Wasser</span><span data-l="en">Water</span></h3>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/D4347C52157B040943051D7E09DEAD7AF63D4378/156662.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Heilung</span><span data-l="en">Healing</span></b> <small><span data-l="de">Explosion, Sprung</span><span data-l="en">Blast, Leap</span></small></span></p>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/F69996772B9E18FD18AD0AABAB25D7E3FC42F261/102835.png" alt="" loading="lazy">
+            <span><b>Regeneration</b> <small><span data-l="de">Projektil, Wirbel</span><span data-l="en">Projectile, Whirl</span></small></span></p>
+        </div>
+      </li>
+      <li class="karte kombi">
+        <img src="bilder/feld_eis.webp" width="320" height="320" alt="" loading="lazy">
+        <div>
+          <h3><span data-l="de">Eis</span><span data-l="en">Ice</span></h3>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/719B80E35C276D68EF0AABB79126CF4CD42E3AF6/2261522.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Frostaura</span><span data-l="en">Frost Aura</span></b> <small><span data-l="de">Explosion, Sprung</span><span data-l="en">Blast, Leap</span></small></span></p>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/28C4EC547A3516AF0242E826772DA43A5EAC3DF3/102839.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Kühle</span><span data-l="en">Chilled</span></b> <small><span data-l="de">Projektil, Wirbel</span><span data-l="en">Projectile, Whirl</span></small></span></p>
+        </div>
+      </li>
+      <li class="karte kombi">
+        <img src="bilder/feld_rauch.webp" width="320" height="320" alt="" loading="lazy">
+        <div>
+          <h3><span data-l="de">Rauch</span><span data-l="en">Smoke</span></h3>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/3BD4670638470439F3325B444FAF7D5FA620CCE5/62777.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Tarnung</span><span data-l="en">Stealth</span></b> <small><span data-l="de">Explosion, Sprung</span><span data-l="en">Blast, Leap</span></small></span></p>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/09770136BB76FD0DBE1CC4267DEED54774CB20F6/102837.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Blindheit</span><span data-l="en">Blinded</span></b> <small><span data-l="de">Projektil, Wirbel</span><span data-l="en">Projectile, Whirl</span></small></span></p>
+        </div>
+      </li>
+      <li class="karte kombi">
+        <img src="bilder/feld_dunkel.webp" width="320" height="320" alt="" loading="lazy">
+        <div>
+          <h3><span data-l="de">Dunkel</span><span data-l="en">Dark</span></h3>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/9471B12401BB04730A0614E277FEFD6AE43C5251/2261519.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Dunkelaura</span><span data-l="en">Dark Aura</span></b> <small><span data-l="de">Explosion, Sprung</span><span data-l="en">Blast, Leap</span></small></span></p>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/61AA4919C4A7990903241B680A69530121E994C7/156657.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Lebensentzug</span><span data-l="en">Life Stealing</span></b> <small><span data-l="de">Projektil, Wirbel</span><span data-l="en">Projectile, Whirl</span></small></span></p>
+        </div>
+      </li>
+      <li class="karte kombi">
+        <img src="bilder/feld_gift.webp" width="320" height="320" alt="" loading="lazy">
+        <div>
+          <h3><span data-l="de">Gift</span><span data-l="en">Poison</span></h3>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/6CB0E64AF9AA292E332A38C1770CE577E2CDE0E8/102853.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Schwäche</span><span data-l="en">Weakness</span></b> <small><span data-l="de">Explosion, Sprung</span><span data-l="en">Blast, Leap</span></small></span></p>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/559B0AF9FB5E1243D2649FAAE660CCB338AACC19/102840.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Gift</span><span data-l="en">Poisoned</span></b> <small><span data-l="de">Projektil, Wirbel</span><span data-l="en">Projectile, Whirl</span></small></span></p>
+        </div>
+      </li>
+      <li class="karte kombi">
+        <img src="bilder/feld_aether.webp" width="320" height="320" alt="" loading="lazy">
+        <div>
+          <h3><span data-l="de">Äther</span><span data-l="en">Ethereal</span></h3>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/FEF378D8A91D0523A04A380ED0547F0BF944A967/2261518.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Chaosaura</span><span data-l="en">Chaos Aura</span></b> <small><span data-l="de">Explosion, Sprung</span><span data-l="en">Blast, Leap</span></small></span></p>
+          <p class="effekt"><img src="https://render.guildwars2.com/file/289AA0A4644F0E044DED3D3F39CED958E1DDFF53/102880.png" alt="" loading="lazy">
+            <span><b><span data-l="de">Konfusion</span><span data-l="en">Confusion</span></b> <small><span data-l="de">Projektil, Wirbel</span><span data-l="en">Projectile, Whirl</span></small></span></p>
+        </div>
+      </li>
+    </ul>
+  </article>
+
+  <article id="wvw">
+    <header class="bild">
+      <img src="bilder/wvw.webp" width="1024" height="512" alt="" loading="lazy">
+      <img class="sticker" src="bilder/sticker.webp" width="320" height="354" alt="Hamtaro approves!" loading="lazy">
+      <h1><span data-l="de">Welt gegen Welt!</span><span data-l="en">World vs. World!</span></h1>
+      <p><span data-l="de"><b>Taharos</b> Nice to know für GW2-Beginner</span><span data-l="en"><b>Taharo’s</b> Nice to know for
+        GW2 beginners</span></p>
+    </header>
+    <p class="einleitung" data-l="de"><b>Oh, wie schön ist Panama … WvW</b><br>
+      World vs. World (WvW) ist ein groß angelegter PvP-Modus, in dem drei Teams (Rot, Grün, Blau) eine Woche lang um Karten (4 an der Zahl), Burgen und Punkte kämpfen. Es ist eine Mischung
+      aus großen Schlachten und PvE-Elementen – perfekt für alle, die Massenkämpfe lieben.</p>
+    <p class="einleitung" data-l="en"><b>Oh, how lovely is Panama … WvW</b><br>
+      World vs. World (WvW) is a large-scale PvP mode in which three teams (red, green, blue) fight over maps (4 of them), castles and points for a week. It is a mix of big battles and PvE
+      elements – perfect for everyone who loves mass battles.</p>
+    <div class="karten">
+      <div class="karte mitbild">
+        <div class="nebel">
+          <img src="bilder/wvw_karten.webp" width="1200" height="836" alt="" loading="lazy">
+          <p class="mitte"><span data-l="de">Ewige Schlachtfelder</span><span data-l="en">Eternal Battlegrounds</span></p>
+          <p class="rot"><span data-l="de">Rote Grenzlande</span><span data-l="en">Red Borderlands</span></p>
+          <p class="gruen"><span data-l="de">Grüne Grenzlande</span><span data-l="en">Green Borderlands</span></p>
+          <p class="blau"><span data-l="de">Blaue Grenzlande</span><span data-l="en">Blue Borderlands</span></p>
+        </div>
+      </div>
+      <div class="stapel">
+        <section class="karte">
+          <h2><span data-l="de">„Aber wie fang ich denn an?“</span><span data-l="en">“But how do I get started?”</span></h2>
+          <p data-l="de">So: Drücke <kbd>B</kbd>, um das WvW-Menü zu öffnen, und wähle eine der vier Karten (z.&nbsp;B. Ewige
+            Schlachtfelder oder eine Grenzland-Karte). Level 80 wird empfohlen, ist aber kein Muss.</p>
+          <p data-l="en">Like this: press <kbd>B</kbd> to open the WvW menu and pick one of the four maps (e.g. Eternal Battlegrounds
+            or one of the Borderlands). Level 80 is recommended, but not a must.</p>
+        </section>
+        <section class="karte">
+          <h3><span data-l="de">Wichtiges zum Matchmaking</span><span data-l="en">Important about matchmaking</span></h3>
+          <p data-l="de">Die Teams werden monatlich aus Gilden und Einzelspielern neu zusammengestellt. Willst du also mit Freunden
+            spielen oder hier in der Gilde, musst du das im Matchmaking-Tab festlegen – sonst landest du beim Monatsreset eventuell
+            getrennt.</p>
+          <p data-l="en">The teams are put together anew every month from guilds and solo players. So if you want to play with friends
+            or here in the guild, you have to set that in the Matchmaking tab – otherwise you may end up apart at the monthly
+            reset.</p>
+        </section>
+        <section class="karte">
+          <h3><span data-l="de">Ausrüstung</span><span data-l="en">Gear</span></h3>
+          <p data-l="de">Level 80 in Exotic-Qualität reicht völlig. Keine Angst vor dem Sterben!</p>
+          <p data-l="en">Level 80 in exotic quality is plenty. Don’t be afraid of dying!</p>
+        </section>
+      </div>
+    </div>
+
+    <h2><span data-l="de">„Und was mach ich da?“</span><span data-l="en">“And what do I do there?”</span></h2>
+    <p class="absatz" data-l="de">Aufgaben auf dem Schlachtfeld gibt es einige, hier die wichtigen:</p>
+    <p class="absatz" data-l="en">There are quite a few jobs on the battlefield, here are the important ones:</p>
+    <div class="karten">
+      <section class="karte">
+        <div class="kopf">
+          <img src="https://render.guildwars2.com/file/7717E220C5B9E924CA5C2D59B8C4EB48B1BDACE8/603546.png" alt="" loading="lazy">
+          <h3><span data-l="de">Versorgung (Supply)</span><span data-l="en">Supply</span></h3>
+        </div>
+        <p data-l="de">Das Herzstück von WvW. Sammle Supply aus Lagern (max. 10 für Anfänger), um Belagerungswaffen zu bauen, Tore zu
+          reparieren oder Gebäude auszubauen.</p>
+        <p data-l="en">The heart of WvW. Collect Supply from camps (max. 10 for beginners) to build siege weapons, repair gates or
+          upgrade buildings.</p>
+        <p class="regel" data-l="de"><b>Goldene Regel:</b> Reiße niemals Supply raus, ohne es zu benutzen – dein Team braucht es
+          dringend!</p>
+        <p class="regel" data-l="en"><b>Golden rule:</b> never take Supply without using it – your team badly needs it!</p>
+      </section>
+      <section class="karte">
+        <h3><span data-l="de">Belagerungswaffen</span><span data-l="en">Siege weapons</span></h3>
+        <ul class="zutaten vierer">
+          <li><img src="https://render.guildwars2.com/file/FBFE762F0D78F49014A42CB5085AD9602E4F216E/638748.png" alt="" loading="lazy">
+            <span data-l="de">Rammen (Tore)</span><span data-l="en">Rams (gates)</span></li>
+          <li><img src="https://render.guildwars2.com/file/00454D1C18D66B0A24EC3A0D483D07D2F29C7C59/626149.png" alt="" loading="lazy">
+            Trebuchets</li>
+          <li><img src="https://render.guildwars2.com/file/A8976E2E0A69085CF1435E71CB805EBFC557FDA1/563938.png" alt="" loading="lazy">
+            <span data-l="de">Ballisten (Spieler)</span><span data-l="en">Ballistas (players)</span></li>
+          <li><img src="https://render.guildwars2.com/file/00DAD338D5BC516B6AE4DADD3CABE713F9450815/607809.png" alt="" loading="lazy">
+            <span data-l="de">Katapulte</span><span data-l="en">Catapults</span></li>
+        </ul>
+        <p data-l="de">Alle brauchen Supply. <b>Als Anfänger:</b> Hilf beim Bauen (auf die Bau-Skizze klicken) und schieße
+          gelegentlich mit einem Katapult mit.</p>
+        <p data-l="en">All of them need Supply. <b>As a beginner:</b> help with building (click on the build site) and fire a catapult
+          every now and then.</p>
+      </section>
+      <section class="karte">
+        <h3><span data-l="de">Ziele &amp; Punkte</span><span data-l="en">Objectives &amp; points</span></h3>
+        <ul class="zutaten vierer">
+          <li><img src="https://render.guildwars2.com/file/DB580419C8AD9449309A96C8E7C3D61631020EBB/102535.png" alt="" loading="lazy">
+            <span data-l="de">Burgen</span><span data-l="en">Keeps</span></li>
+          <li><img src="https://render.guildwars2.com/file/ABEC80C79576A103EA33EC66FCB99B77291A2F0D/102531.png" alt="" loading="lazy">
+            <span data-l="de">Türme</span><span data-l="en">Towers</span></li>
+          <li><img src="https://render.guildwars2.com/file/015D365A08AAE105287A100AAE04529FDAE14155/102532.png" alt="" loading="lazy">
+            <span data-l="de">Lager</span><span data-l="en">Camps</span></li>
+          <li><img src="https://render.guildwars2.com/file/F0F1DA1C807444F4DF53090343F43BED02E50523/102608.png" alt="" loading="lazy">
+            <span data-l="de">Schloss</span><span data-l="en">Castle</span></li>
+        </ul>
+        <p data-l="de">Erobert Burgen, Türme, Lager und das Schloss. Diese generieren Punkte pro Tick.</p>
+        <p data-l="en">Capture keeps, towers, camps and the castle. They generate points every tick.</p>
+        <p data-l="de"><b>Scouting/Karten-Chat:</b> Beobachte, wo Feinde angreifen – auch ohne Kills hilfst du enorm.</p>
+        <p data-l="en"><b>Scouting/map chat:</b> watch where enemies attack – you help enormously even without kills.</p>
+      </section>
+      <section class="karte">
+        <div class="kopf">
+          <img src="https://render.guildwars2.com/file/3B55F2FCAC809095354674C0FA4F0808A3F5E09E/103233.png" alt="" loading="lazy">
+          <h3><span data-l="de">Für WvW-Builds gilt: Weniger ist mehr</span><span data-l="en">For WvW builds, less is
+            more</span></h3>
+        </div>
+        <p data-l="de">Niemand braucht den maximalen Schaden, du hilfst deinem Team am meisten, wenn du lange lebst und mit draufhaust.
+          Sieh dich mehr als kleines Zahnrad einer großen Maschine: „Gemeinsam seid ihr stark!“</p>
+        <p data-l="en">Nobody needs the maximum damage, you help your team the most when you live long and hit along with the rest. See
+          yourself more as a small cog in a big machine: “Together you are strong!”</p>
+        <p data-l="de">Die gängigen Builds findest du hier:
+          <a href="https://snowcrows.com/builds/wvw" target="_blank" rel="noopener">snowcrows.com/builds/wvw</a></p>
+        <p data-l="en">You can find the common builds here:
+          <a href="https://snowcrows.com/builds/wvw" target="_blank" rel="noopener">snowcrows.com/builds/wvw</a></p>
+      </section>
+    </div>
+  </article>
+
+  <article id="ringe">
+    <header class="bild">
+      <img src="bilder/ringe.webp" width="819" height="410" alt="" loading="lazy">
+      <h1><span data-l="de">Ringe einstimmen und infundieren</span><span data-l="en">Attuning and infusing rings</span></h1>
+      <p><span data-l="de">Tipp von</span><span data-l="en">Shared by</span> <b>Firen</b></p>
+    </header>
+    <p class="einleitung" data-l="de">Zweimal in die Mystische Schmiede, und dein aufgestiegener Ring hat drei Plätze für Infusionen
+      statt einem. Womit du anfängst, ist bei fast allen Ringen egal.</p>
+    <p class="einleitung" data-l="en">Put your ascended ring into the Mystic Forge twice, and it has three infusion slots instead of
+      one. For almost every ring it does not matter which you do first.</p>
+    <ol class="karten drei folge">
+      <li class="karte">
+        <img src="https://render.guildwars2.com/file/EAA61AAF9BEF031104FD063C0A301A520EF5F5E6/1614682.png" alt="" loading="lazy">
+        <p class="plaetze"><i></i></p>
+        <p><span data-l="de">Dein Ring</span><span data-l="en">Your ring</span></p>
+      </li>
+      <li class="karte">
+        <img src="https://render.guildwars2.com/file/EAA61AAF9BEF031104FD063C0A301A520EF5F5E6/1614682.png" alt="" loading="lazy">
+        <p class="plaetze"><i></i><i class="neu"></i></p>
+        <p><span data-l="de">eingestimmt</span><span data-l="en">attuned</span></p>
+      </li>
+      <li class="karte">
+        <img src="https://render.guildwars2.com/file/EAA61AAF9BEF031104FD063C0A301A520EF5F5E6/1614682.png" alt="" loading="lazy">
+        <p class="plaetze"><i></i><i></i><i class="neu"></i></p>
+        <p><span data-l="de">eingestimmt und infundiert</span><span data-l="en">attuned and infused</span></p>
+      </li>
+    </ol>
+    <section class="karten">
+      <div class="karte vorsicht kopf">
+        <img src="https://render.guildwars2.com/file/0E92A458B335144232EB357A3C96DB273B09AD3B/674829.png" alt="" loading="lazy">
+        <div>
+          <h3><span data-l="de">Erst die Infusionen herausnehmen</span><span data-l="en">Take the infusions out first</span></h3>
+          <p data-l="de">Die Schmiede zerstört, was im Ring steckt. Ein Infusionsextraktionsgerät holt es heil heraus. Du bekommst es
+            in den Fraktalen bei INFUZ-5959.</p>
+          <p data-l="en">The forge destroys whatever is in the ring. An Infusion Extraction Device gets it out in one piece.
+            INFUZ-5959 in the Fractals of the Mists sells it.</p>
+        </div>
+      </div>
+    </section>
+
+    <h2><span data-l="de">Das kommt in die Schmiede</span><span data-l="en">What goes into the forge</span></h2>
+    <div class="karten">
+      <section class="karte">
+        <h3><span data-l="de">Einstimmen</span><span data-l="en">Attuning</span></h3>
+        <ul class="zutaten">
+          <li><img src="https://render.guildwars2.com/file/EAA61AAF9BEF031104FD063C0A301A520EF5F5E6/1614682.png" alt="" loading="lazy">
+            <span data-l="de">dein Ring</span><span data-l="en">your ring</span></li>
+          <li><img src="https://render.guildwars2.com/file/33A24CED131E010FB63B60C1303B5AEDC606B528/575165.png" alt="" loading="lazy">
+            <b>1</b> <span data-l="de">Gequälte Essenz</span><span data-l="en">Agonized Essence</span></li>
+          <li><img class="winzig" src="https://render.guildwars2.com/file/F54BC4283FFAB7531073FF08F470A9730E47FB4D/683590.png" alt="" loading="lazy">
+            <b>1</b> <span data-l="de">Qual-Infusion +1</span><span data-l="en">+1 Agony Infusion</span></li>
+          <li><img src="https://render.guildwars2.com/file/68FF9617BA1BE1AD58E83E4209AEF0FB58950702/434425.png" alt="" loading="lazy">
+            <b>1</b> <span data-l="de">Stein der Weisen</span><span data-l="en">Philosopher’s Stone</span></li>
+        </ul>
+        <p data-l="de">Die Gequälte Essenz verkauft dir INFUZ-5959 erst, wenn du in der Fraktal-Einstimmung den Qual-Kanalisierer
+          hast.</p>
+        <p data-l="en">INFUZ-5959 only sells you the Agonized Essence once you have Agony Channeler in the Fractal Attunement
+          mastery.</p>
+        <p data-l="de">Zwei Ringe sind schon beim Kauf infundiert und brauchen hier 3 Qual-Infusionen +1 und 5 Steine der Weisen: das
+          Nebel-Band und das Nebel-geladene Jade-Band.</p>
+        <p data-l="en">Two rings are sold already infused and need 3 +1 Agony Infusions and 5 Philosopher’s Stones here: the Mist Band
+          and the Mists-Charged Jade Band.</p>
+      </section>
+      <section class="karte">
+        <h3><span data-l="de">Infundieren</span><span data-l="en">Infusing</span></h3>
+        <ul class="zutaten">
+          <li><img src="https://render.guildwars2.com/file/EAA61AAF9BEF031104FD063C0A301A520EF5F5E6/1614682.png" alt="" loading="lazy">
+            <span data-l="de">dein Ring</span><span data-l="en">your ring</span></li>
+          <li><img src="https://render.guildwars2.com/file/471602ACD77D69F968156F01F1D872237703C043/512001.png" alt="" loading="lazy">
+            <b>5</b> <span data-l="de">Phiolen kondensierter Nebelessenz</span><span data-l="en">Vials of Condensed Mists
+            Essence</span></li>
+          <li><img src="https://render.guildwars2.com/file/7159DCB9BA92C064A4E6699B42225EAAC3B31F2B/512006.png" alt="" loading="lazy">
+            <b>3</b> <span data-l="de">Batzen geronnener Nebelessenz</span><span data-l="en">Globs of Coagulated Mists
+            Essence</span></li>
+          <li><img src="https://render.guildwars2.com/file/7DB2AB514CB9ACC219457DC1AEAB340BD578644F/512007.png" alt="" loading="lazy">
+            <b>1</b> <span data-l="de">Scherbe kristallisierter Nebelessenz</span><span data-l="en">Shard of Crystallized Mists
+            Essence</span></li>
+        </ul>
+      </section>
+    </div>
+    <div class="mehr">
+      <p data-l="de">Quelle: <a href="https://guildnews.de/fraktale-der-nebel-sammlungen-erfolge-belohnungen-und-mehr/8/"
+        target="_blank" rel="noopener">GuildNews</a></p>
+      <p data-l="en">Source: <a href="https://guildnews.de/fraktale-der-nebel-sammlungen-erfolge-belohnungen-und-mehr/8/"
+        target="_blank" rel="noopener">GuildNews</a> (in German)</p>
+    </div>
+  </article>
+
+  <article id="glueck">
+    <header class="bild">
+      <img src="bilder/glueck.webp" width="1024" height="512" alt="" loading="lazy">
+      <h1><span data-l="de">LUCK / Magic Find Maxxing!</span><span data-l="en">LUCK / Magic Find maxxing!</span></h1>
+      <p><span data-l="de">Beitrag von</span><span data-l="en">Post by</span> <b>Kera</b></p>
+    </header>
+
+    <h2><span data-l="de">Was man braucht?</span><span data-l="en">What do you need?</span></h2>
+    <div class="karten">
+      <section class="karte">
+        <h3 class="gross"><span data-l="de">ca. 50–100 raw Gold</span><span data-l="en">about 50–100 raw gold</span></h3>
+        <p class="kette"><img src="https://render.guildwars2.com/file/98457F504BA2FAC8457F532C4B30EDC23929ACF9/619316.png" alt="" loading="lazy">
+          <i>→</i><img src="https://render.guildwars2.com/file/18CE5D78317265000CF3C23ED76AB3CEE86BA60E/65941.png" alt="" loading="lazy">
+          <img src="https://render.guildwars2.com/file/EF63A10BD2317CECCEA63A3B7E6555550B414C4E/1766399.png" alt="" loading="lazy">
+          <i>→</i><img src="https://render.guildwars2.com/file/080D00670558CD9E580D5662030394B2206E92A6/434537.png" alt="" loading="lazy">
+          <i>→</i><img src="https://render.guildwars2.com/file/98457F504BA2FAC8457F532C4B30EDC23929ACF9/619316.png" alt="" loading="lazy"></p>
+        <p data-l="de">Man kauft Ectoplasm 😈 und Unidentified Rare Gear 🥳 und verkauft die Produkte wie den T6&nbsp;Staub 🧐 für +/- 0
+          oder sogar leichten Gewinn, je nach Ratio oder Salvage Kit used (richtet euch nach dem Guide!)</p>
+        <p data-l="en">You buy ectoplasm 😈 and unidentified rare gear 🥳 and sell the products like the T6 dust 🧐 for +/- 0 or even a
+          small profit, depending on the ratio or the salvage kit used (go by the guide!)</p>
+      </section>
+      <section class="karte">
+        <h3 class="gross"><span data-l="de">Zeit</span><span data-l="en">Time</span></h3>
+        <p data-l="de">Man muss die Zeit, die man für das Ankaufen (nicht Sofortkauf), Zerlegen und Verkaufen von Beiprodukten braucht,
+          einplanen. Hierbei gilt: Je mehr Grundkapital man hat, desto mehr kann man die Zeit reduzieren, indem man größere Mengen auf
+          einmal ankaufen kann und nen Puffer hat, bis die T6 Dust verkauft wurden!</p>
+        <p data-l="en">You have to plan in the time you need for buying (not instant buy), salvaging and selling the by-products. The
+          rule here: the more starting capital you have, the more you can cut the time down, because you can buy larger amounts at once
+          and have a buffer until the T6 dust has been sold!</p>
+      </section>
+    </div>
+
+    <div class="karten procon">
+      <section class="karte">
+        <h2 class="richtig">Pro</h2>
+        <ul class="liste pro">
+          <li><span data-l="de">Man dropt erst über einen längeren Zeitraum mehr höherwertige Materials und Salvagable Gear und kann
+            auch gewisse Truhen öffnen, die von Magic Find profitieren (es gibt nicht so viele davon, und wenn, steht es oftmals
+            dabei).</span><span data-l="en">Over a longer period you get more high-value materials and salvageable gear as drops, and
+            you can also open certain chests that profit from Magic Find (there aren’t that many of them, and if so, it often says
+            so).</span></li>
+          <li><span data-l="de">Man kann etwas vom Goldeinsatz verlieren, wenn der Markt schwankt, dafür bitte immer am Tool ausrichten,
+            um die Chancen hoch zu halten, auch Gewinn auszuschütten!</span><span data-l="en">You can lose some of the gold you put in
+            when the market fluctuates, so please always go by the tool to keep the chances high that you make a profit
+            too!</span></li>
+          <li><span data-l="de">Es ist möglich, wenn man etwas Gold rumliegen hat, seinen Magic Find sehr effizient auf 300&nbsp;% zu
+            bringen.</span><span data-l="en">If you have some gold lying around, you can get your Magic Find to 300% very
+            efficiently.</span></li>
+          <li><span data-l="de">Wenn man es maximiert hat, kann man überschüssiges Luck 1x jährlich verkaufen, in einer Ratio von
+            1000&nbsp;Luck zu 8.8&nbsp;Silber, was ab Februar wohl möglich sein wird (Lunar New Year).</span><span data-l="en">Once you
+            have maxed it, you can sell surplus luck 1x a year at a ratio of 1000&nbsp;luck to 8.8&nbsp;silver, which should be possible
+            from February (Lunar New Year).</span></li>
+        </ul>
+      </section>
+      <section class="karte">
+        <h2 class="falsch">Con</h2>
+        <ul class="liste con">
+          <li><span data-l="de">Es ist riskant, und man kann etwas Verlust machen, was durch das Magic Find nicht sofort wieder Gold
+            reinbringt.</span><span data-l="en">It is risky, and you can make a bit of a loss, which the Magic Find does not bring back
+            in gold right away.</span></li>
+          <li><span data-l="de">Es kann nervig sein, wenn andere Spieler den eigenen niedrigen Ankaufpreis überbieten und man seinen
+            Ankauf rausnehmen muss, um das Gold zu haben, den Ankaufpreis des anderen Spielers wieder zu überbieten.</span><span
+            data-l="en">It can be annoying when other players outbid your own low buy price and you have to take out your order to have
+            the gold to outbid the other player’s price again.</span></li>
+          <li><span data-l="de">Man hat nach dem Maxen des Magic Finds öfter mal etwas Luck im Inventar, daher rentiert es sich, den Beruf
+            zu nehmen, der es hochcraften kann, um Platz zu sparen, oder einfach nur bis 275~ Magic Find zu leveln und die 400 Exotic
+            Luck in der Bank zu stashen und alles andere direkt zu nutzen. Man braucht wohl bis zu 500 Exotic Luck für Legendarys, da besser mal
+            selber reinsehen, welche =).</span><span data-l="en">After maxing your Magic Find you often have some luck in your
+            inventory, so it pays to take the craft that can craft it up, to save space, or to just level to 275~ Magic Find, stash the
+            400 Exotic Luck in the bank and use everything else right away. You seem to need up to 500 Exotic Luck for legendaries,
+            better have a look yourself which ones =).</span></li>
+          <li><span data-l="de">Man sollte für Convenience den Silver-Fed-o-Matic haben oder sich auf Mehraufwand einstellen.</span><span
+            data-l="en">For convenience you should have the Silver-Fed-o-Matic, or be prepared for some extra work.</span></li>
+          <li><span data-l="de">Ich hätte mir gewünscht, 280~ Slots in meinem Bag zu haben, um 250er-Stacks Unidentified Rare Gear nicht
+            noch splitten zu müssen, und den Rest in unsichtbaren Taschen oder Account Shared Slots zu parken, damit nur die
+            identifizierten Sachen gesalvaged werden (passt darauf auf.. mir is das öfter passiert xD).</span><span data-l="en">I wish
+            I had had 280~ slots in my bags, so I didn’t have to split 250 stacks of unidentified rare gear and could park the rest in
+            invisible bags or account shared slots, so that only the identified things get salvaged (watch out for that.. it happened to
+            me quite a few times xD).</span></li>
+          <li><span data-l="de">Preischecken von Exotics: Manche Exotics sind mehr wert im Verkauf, als dass man sie salvagen sollte. Ein
+            Tool von Nexus zeigt es aber an, ohne den Trading Post öffnen zu müssen.</span><span data-l="en">Price-checking exotics:
+            some exotics are worth more when you sell them than when you salvage them. A Nexus tool shows you that without having to
+            open the Trading Post.</span></li>
+          <li><span data-l="de">Man sollte ein klein wenig Verständnis haben für den Trading Post, den Markt nicht zwangsweise hart fluten
+            und ggfs. auch den Dust sofort verkaufen und nicht erst reinstellen, wenn der Markttrend für Dust nach unten geht, da es dann
+            eine Weile dauert, bis es wieder hoch geht (wenn überhaupt).</span><span data-l="en">You should have a little understanding
+            of the Trading Post, not necessarily flood the market hard, and maybe sell the dust instantly instead of listing it when the
+            market trend for dust goes down, because then it takes a while until it goes up again (if at all).</span></li>
+          <li><span data-l="de">Man muss das Video schauen, was hier auf der Seite ist, und es ist auf Englisch.</span><span
+            data-l="en">You have to watch the video on this page, and it is in English.</span></li>
+        </ul>
+      </section>
+      <a class="video" href="https://www.youtube.com/watch?v=nBTyGSZdaLM" target="_blank" rel="noopener">
+        <span class="film"><img src="bilder/video_glueck.webp" width="640" height="360" alt="" loading="lazy">
+          <span class="dauer">20:58</span></span>
+        <span class="text">
+          <b>GW2 Magic Find Guide – Most Players Use It WRONG</b>
+          <small>Syrma Gaming, 2026<span data-l="de">, englisch</span></small></span></a>
+    </div>
+    <p class="gruss" data-l="de">Ihr könnt mich stören und bei Discord anwhispern, wenn ihr Fragen dazu habt xD</p>
+    <p class="gruss" data-l="en">You can bother me and whisper me on Discord if you have questions about it xD</p>
+    <section class="karte">
+      <p data-l="de"><b>Hier die Seite, die ich auch genutzt habe:</b><br>
+        <a href="https://www.syrma.cc/account-progression" target="_blank" rel="noopener">syrma.cc/account-progression</a></p>
+      <p data-l="en"><b>Here is the page I used too:</b><br>
+        <a href="https://www.syrma.cc/account-progression" target="_blank" rel="noopener">syrma.cc/account-progression</a></p>
+      <p data-l="de">Schaut bitte in Chapter 3 Magic Find Optimization ausführlich an 🙂 Nutzt das Tool!!</p>
+      <p data-l="en">Please have a thorough look at Chapter 3 Magic Find Optimization 🙂 Use the tool!!</p>
+    </section>
+  </article>
+
+  <!-- ArenaNet verlangt diesen Satz wörtlich, wo Bilder aus dem Spiel stehen -->
+  <p class="recht" lang="en">© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns,
+    Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and
+    composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their
+    respective owners. Hamtaro © Ritsuko Kawai / Shogakukan.</p>
+</main>
+
+<script>
+"use strict";
+// Grundlage aller Seiten, kommt ohne Key und ohne Abfragen aus
+
+const $ = id => document.getElementById(id);
+
+// Alles als Text einfügen, innerHTML ist per CSP gesperrt
+
+// wirft Leeres raus, damit bedingung && el() geht
+const teile = inhalt => inhalt.flat(Infinity).filter(x => x || x === 0);
+
+function el(tag, klasse, ...inhalt) {
+  const e = document.createElement(tag);
+  if (klasse) e.className = klasse;
+  e.append(...teile(inhalt));
+  return e;
+}
+
+// Gleiches bleibt stehen, sonst gehen beim Neuzeichnen Klicks und Markierungen verloren
+function fuelle(e, ...inhalt) {
+  const neu = e.cloneNode(false);
+  neu.append(...teile(inhalt));
+  if (!neu.isEqualNode(e)) e.replaceChildren(...neu.childNodes);
+}
+
+// wie join(), aber für Elemente
+const gereiht = (liste, trenner) => liste.flatMap((x, i) => i ? [trenner, x] : [x]);
+
+function mit(e, attribute) {
+  for (const [name, wert] of Object.entries(attribute)) e.setAttribute(name, wert);
+  return e;
+}
+
+// --- Wiki ---
+const WIKI = {de: "https://wiki-de.guildwars2.com", en: "https://wiki.guildwars2.com"};
+const link = (text, adresse) => mit(el("a", "", text), {href: adresse, target: "_blank", rel: "noopener"});
+
+// Die Suche springt bei einem genauen Treffer direkt auf die Seite
+const wikiSuche = name => `${WIKI[T("de", "en")]}/index.php?search=${encodeURIComponent(name)}`;
+
+// --- Speicher ---
+const speicherVon = art => ({
+  lies(name) {
+    try { return window[art].getItem(name); } catch { return null; }
+  },
+  setze(name, wert) {
+    try {
+      if (wert === null) window[art].removeItem(name);
+      else window[art].setItem(name, wert);
+    } catch { /* geht auch ohne */ }
+  },
+});
+const speicher = speicherVon("localStorage");
+const sitzung = speicherVon("sessionStorage");
+
+// --- Sprache ---
+let EN = speicher.lies("gw2sprache") === "en";
+const T = (de, en) => EN ? en : de;
+const region = () => T("de-DE", "en-GB");
+let beiSprache = () => {};  // für Texte, die nicht jede Seite hat
+
+function zeigeSprache() {
+  document.documentElement.lang = T("de", "en");
+  for (const knopf of document.querySelectorAll("[data-spr]")) {
+    const an = knopf.dataset.spr === T("de", "en");
+    knopf.classList.toggle("an", an);
+    knopf.setAttribute("aria-pressed", an);
+  }
+  beiSprache();
+}
+
+function richteSpracheEin(zeichneNeu) {
+  for (const knopf of document.querySelectorAll("[data-spr]")) {
+    knopf.addEventListener("click", () => {
+      EN = knopf.dataset.spr === "en";
+      speicher.setze("gw2sprache", knopf.dataset.spr);
+      zeigeSprache();
+      zeichneNeu();
+    });
+  }
+  zeigeSprache();
+}
+
+// --- Guides ---
+function suche() {
+  const worte = $("suche").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const zeilen = [...document.querySelectorAll("#uebersicht li")];
+  for (const zeile of zeilen) {
+    const ziel = zeile.querySelector("a").getAttribute("href");
+    const guide = ziel.startsWith("#") ? $(ziel.slice(1)).textContent : "";
+    const text = [zeile.textContent, guide, zeile.dataset.namen].join(" ").toLowerCase();  // namen: wie es im deutschen Spiel heißt
+    zeile.hidden = !worte.every(wort => text.includes(wort));
+  }
+  $("nichts").hidden = zeilen.some(zeile => !zeile.hidden);
+}
+
+function zeigeTitel() {
+  const titel = document.querySelector(`article:target h1 [data-l=${T("de", "en")}]`);
+  const seite = titel ? titel.textContent : "Guides";
+  document.title = `${seite} · Geister der Ewigkeit [SOUL] · ${T("Gildenseite", "Guild site")}`;
+}
+
+async function kopiere(knopf) {
+  const geklappt = await navigator.clipboard.writeText(knopf.textContent).then(() => true, () => false);
+  fuelle(knopf.nextElementSibling, geklappt ? T("kopiert", "copied") : T("Kopieren geht hier nicht", "Copying does not work here"));
+}
+
+beiSprache = () => {
+  const text = T("Suche", "Search");
+  mit($("suche"), {placeholder: text, "aria-label": text});
+  zeigeTitel();
+};
+
+function starte() {
+  $("suche").addEventListener("input", suche);
+  $("suche").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });  // Tastatur am Handy zu
+  for (const knopf of document.querySelectorAll(".code")) knopf.addEventListener("click", () => kopiere(knopf));
+  addEventListener("hashchange", zeigeTitel);
+  addEventListener("load", zeigeTitel);  // bei einem direkten Link steht erst jetzt fest, welcher Guide offen ist
+  richteSpracheEin(() => {});
+  suche();  // nach „Zurück“ steht der Suchbegriff manchmal noch da
+}
+
+// nicht in fremde Seiten einbetten lassen, per Header geht das bei GitHub Pages nicht
+if (window.top === window.self) starte();
+else document.body.replaceChildren();
+</script>
+</body>
+</html>
